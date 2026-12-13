@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#150f3d">
+<meta name="description" content="CALCUL MAGIQUE : des maths en jouant pour les enfants de 3 à 12 ans.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CALCUL MAGIQUE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>window.__bip=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;});addEventListener('appinstalled',function(){window.__bip=null;window.dispatchEvent(new Event('cm-installed'));});</script>
+<title>CALCUL MAGIQUE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800;900&display=swap">
+<style>
+/* Layout: one phone-width column (max 520px) of full-screen "pages": accueil, univers, niveaux, jeu, résultat, trésors. Single committed look: enchanted night sky, each universe re-tints the sky. */
+:root{
+  --night:#150f3d;
+  --paper:#fffaf0;
+  --ink:#241a5c;
+  --soft:#6b62a8;
+  --gold:#ffc83d;
+  --gold-d:#d99a00;
+  --pink:#e0398a;
+  --blue:#2f7de1;
+  --violet:#7c4de0;
+  --orange:#e8710a;
+  --green:#1fae4f;
+  --red:#e0364a;
+  --u1:#3b2a9c;
+  --u2:#150f3d;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background-color:var(--night);color:#fff;font-family:var(--body);font-weight:800;font-size:17px;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sky{position:fixed;inset:0;background:linear-gradient(180deg,var(--u1),var(--u2));pointer-events:none}
+.tw{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.2;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.95;transform:scale(1.8)}}
+.app{position:relative;max-width:520px;margin:0 auto;min-height:100%;padding-block:14px 28px;display:flex;flex-direction:column}
+.screen{display:flex;flex-direction:column;gap:16px;flex:1;animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.rbtn{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.2);font-size:1.35rem;display:grid;place-items:center;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);border-radius:30px;padding:8px 14px;font-size:.95rem}
+.title{font-size:2rem;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sub{text-align:center;opacity:.9;margin:0;font-size:1rem;font-weight:700}
+
+/* mascot */
+.owl{display:block;width:100%;height:auto;overflow:visible;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.wl,.wr{transform-box:fill-box;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.wl{transform-origin:70% 12%} .wr{transform-origin:30% 12%}
+.owl[data-mood="cheer"] .wl{transform:rotate(55deg)} .owl[data-mood="cheer"] .wr{transform:rotate(-55deg)}
+.owl[data-mood="happy"] .wr{animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-14deg)}}
+.spark{animation:spark 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spark{50%{transform:scale(1.35) rotate(15deg);opacity:.7}}
+.owl-big{width:min(62vw,230px);margin:0 auto}
+.owl-sm{width:84px;flex:none}
+
+/* home */
+.home{align-items:center;text-align:center;gap:14px}
+.home .top{width:100%}
+.logo{font-size:clamp(2.6rem,14vw,3.6rem);display:flex;flex-direction:column;align-items:center;gap:0;line-height:.95;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
+.logo span{display:block}
+.logo i{font-style:normal;display:inline-block;animation:jig 2.6s ease-in-out infinite}
+@keyframes jig{50%{transform:translateY(-4px) rotate(-3deg)}}
+.cta{border:0;border-radius:30px;padding:16px 46px;font-family:var(--display);font-weight:800;font-size:2rem;color:var(--ink);background:linear-gradient(180deg,#ffe066,var(--gold));box-shadow:0 7px 0 var(--gold-d),0 14px 24px rgba(0,0,0,.3);margin-top:6px}
+.cta:active,.ghost:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-d)}
+.ghost{border:0;border-radius:24px;padding:14px 26px;font-size:1.1rem;background:rgba(255,255,255,.18);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.ghost:active{box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.safe{font-size:.85rem;opacity:.85;margin-top:auto;padding-top:10px}
+
+/* universes + levels */
+.cards{display:flex;flex-direction:column;gap:14px}
+.ucard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:3px solid rgba(255,255,255,.4);border-radius:26px;padding:14px 16px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.28);min-height:112px}
+.ucard:active,.lcard:not(.lock):active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.uemoji{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:2.4rem;flex:none}
+.ucard h3{font-size:1.35rem;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.age{display:inline-block;background:#fff;color:var(--ink);border-radius:20px;padding:2px 10px;font-size:.8rem;margin-bottom:4px}
+.ucard p{margin:3px 0 0;font-size:.9rem;font-weight:700;opacity:.95}
+.lcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:24px;padding:14px 16px;background:var(--paper);color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.28);min-height:96px}
+.lcard.lock{opacity:.55;background:#d9d4ee}
+.num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:1.7rem;color:#fff;flex:none}
+.lcard h3{font-size:1.2rem}
+.lcard p{margin:2px 0 0;font-size:.88rem;color:var(--soft);font-weight:700}
+.st{font-size:1.3rem;letter-spacing:2px;margin-left:auto;white-space:nowrap}
+.st .off{filter:grayscale(1);opacity:.35}
+.bubble{position:relative;flex:1;background:var(--paper);color:var(--ink);border-radius:22px;padding:12px 16px;line-height:1.3;font-size:1.05rem;min-height:56px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--paper);border-left:0}
+.row{display:flex;align-items:center;gap:10px}
+
+/* quiz */
+.pips{display:flex;gap:6px;flex:1;justify-content:center}
+.pip{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5)}
+.pip.now{background:#fff;transform:scale(1.2)} .pip.ok{background:var(--gold);border-color:#fff} .pip.half{background:#9be37a;border-color:#fff} .pip.ko{background:var(--red);border-color:#fff}
+.qcard{background:var(--paper);color:var(--ink);border-radius:28px;padding:22px 14px 18px;box-shadow:0 7px 0 rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;flex:none;min-height:min(300px,38vh)}
+.vis{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;font-size:3rem;line-height:1.2;min-height:20px}
+.vis .grp{display:flex;flex-wrap:wrap;justify-content:center;max-width:9em}
+.vis .op{font-family:var(--display);font-size:2rem;color:var(--violet)}
+.vis .gone{opacity:.28;filter:grayscale(1);text-decoration:line-through}
+.eq{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,13vw,3.7rem);text-align:center;line-height:1.1}
+.eq.txt{font-size:clamp(1.6rem,7.5vw,2.2rem)}
+.say{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;border:0;background:#eae6ff;font-size:1.2rem}
+.choices{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.choices.three{grid-template-columns:1fr 1fr 1fr}
+.choice{border:0;border-radius:26px;min-height:112px;font-family:var(--display);font-weight:800;font-size:2.8rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);background:var(--bc);box-shadow:0 7px 0 var(--bd);position:relative}
+.choice:active{transform:translateY(5px);box-shadow:0 2px 0 var(--bd)}
+.choice.ok{--bc:var(--green);--bd:#0f7a34;animation:pop .4s}
+.choice.ok::after{content:"✓";position:absolute;top:4px;right:12px;font-size:1.3rem}
+.choice.no{--bc:#9a8fc9;--bd:#6f64a0;opacity:.7;animation:shake .35s}
+@keyframes pop{40%{transform:scale(1.12)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fly{position:fixed;font-size:1.8rem;pointer-events:none;z-index:20;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(1.6) rotate(240deg);opacity:0}}
+.bump{animation:pop .4s}
+
+/* result */
+.res{align-items:center;text-align:center;gap:12px}
+.bigst{display:flex;gap:6px;font-size:3.4rem}
+.bigst span{display:inline-block;opacity:0;animation:starin .5s cubic-bezier(.3,1.7,.5,1) forwards}
+.bigst .off{filter:grayscale(1);opacity:.3!important}
+@keyframes starin{from{transform:scale(0) rotate(-120deg);opacity:0}to{transform:none;opacity:1}}
+.score{font-family:var(--display);font-size:2.6rem}
+.prize{background:var(--paper);color:var(--ink);border-radius:24px;padding:12px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 0 rgba(0,0,0,.28);animation:pop .6s .6s both}
+.prize b{font-size:2.4rem}
+.btns{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:4px}
+
+/* trésors */
+.tgroup{background:rgba(0,0,0,.22);border-radius:24px;padding:12px}
+.tgroup h3{font-size:1.1rem;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--paper);color:var(--ink);border-radius:18px;padding:10px 4px;text-align:center;font-size:.78rem;line-height:1.15;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.tile b{font-size:2.3rem;line-height:1}
+.tile.lockt{background:rgba(255,255,255,.14);color:#fff}
+.tile.lockt b{filter:grayscale(1) brightness(.4);opacity:.7}
+
+/* espace parent */
+.home .top{gap:8px}
+.who{border:0;border-radius:30px;padding:6px 14px 6px 8px;background:rgba(0,0,0,.28);font-size:1rem;display:inline-flex;align-items:center;gap:8px;min-height:48px;max-width:60%}
+.who .av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:1.4rem;flex:none}
+.who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pin-tip{background:rgba(255,200,61,.18);border:2px dashed var(--gold);border-radius:20px;padding:10px 14px;font-size:.92rem;text-align:center;width:100%}
+.pin-tip button{margin-top:8px}
+.panel{background:var(--paper);color:var(--ink);border-radius:24px;padding:16px;box-shadow:0 5px 0 rgba(0,0,0,.28);display:flex;flex-direction:column;gap:12px}
+.panel h3{font-size:1.25rem}
+.panel p{margin:0}
+.m{color:var(--soft);font-weight:700;font-size:.92rem}
+small{display:block;color:var(--soft);font-weight:700;font-size:.8rem}
+.hint{color:var(--soft);font-weight:700;font-size:.85rem;margin:0}
+.err{color:var(--red);font-weight:800;margin:0;min-height:1.2em}
+.sect{font-size:1.3rem;margin:4px 4px 0}
+.inp{width:100%;border:3px solid #cfc8f0;border-radius:16px;padding:12px 14px;font:800 1.2rem var(--body);color:var(--ink);background:#fff}
+.inp:focus{outline:4px solid var(--gold);border-color:var(--violet)}
+.ta{min-height:110px;font-size:.8rem;font-family:monospace;word-break:break-all;resize:vertical}
+.btn2{border:0;border-radius:18px;padding:13px 16px;font:800 1.02rem var(--body);color:#fff;background:linear-gradient(180deg,#8f63f0,var(--violet));box-shadow:0 5px 0 #4c2ba6;min-height:48px;flex:1}
+.btn2:active{transform:translateY(4px);box-shadow:0 1px 0 #4c2ba6}
+.btn2.alt{background:#e6e1fb;color:var(--ink);box-shadow:0 5px 0 #b9b0e3}
+.btn2.red{background:linear-gradient(180deg,#f0566a,var(--red));box-shadow:0 5px 0 #a3182a}
+.btn2:disabled{opacity:.5}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+.row2 .btn2{min-width:140px}
+.ghost.sm{padding:10px 18px;font-size:.95rem}
+.tip{background:#fff3cf;color:#5a4300;border-radius:16px;padding:12px 14px;line-height:1.35;font-size:.93rem}
+.tip.good{background:#dcf7e4;color:#0d5a26}
+.tip.bad{background:#ffe0e4;color:#8a1020}
+.pill{display:inline-block;color:#fff;border-radius:20px;padding:2px 10px;font-size:.75rem;white-space:nowrap}
+/* code parental */
+#gate{align-items:center;text-align:center;gap:12px}
+.gate-ic{font-size:3rem}
+.dots4{display:flex;gap:16px;justify-content:center;margin:6px 0}
+.dots4 span{width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:transparent}
+.dots4 span.on{background:var(--gold);border-color:var(--gold)}
+.dots4.shake{animation:shake .35s}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px;justify-content:center}
+.pad button{height:68px;border:0;border-radius:50%;font:800 1.8rem var(--display);background:rgba(255,255,255,.22);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.pad button:disabled{opacity:.4}
+.puzzle{font-family:var(--display);font-size:2.4rem;background:var(--paper);color:var(--ink);border-radius:20px;padding:8px 22px}
+.numbox{font-family:var(--display);font-size:2.2rem;min-width:140px;border-bottom:4px solid var(--gold);padding:2px 10px}
+/* profils */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pp{border:3px solid rgba(255,255,255,.35);border-radius:24px;background:rgba(0,0,0,.25);padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:140px;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.pp.cur{border-color:var(--gold);background:rgba(255,200,61,.2)}
+.pp .big{font-size:3rem;line-height:1}
+.pp b{font-size:1.2rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp .m{color:#fff;opacity:.85;font-size:.85rem}
+.pp.add{border-style:dashed}
+.avs,.ages{display:flex;flex-wrap:wrap;gap:8px}
+.avs button{width:52px;height:52px;border-radius:16px;border:3px solid #e1dcf7;background:#fff;font-size:1.7rem;display:grid;place-items:center}
+.ages button{width:46px;height:46px;border-radius:14px;border:3px solid #e1dcf7;background:#fff;color:var(--ink);font:800 1.15rem var(--display)}
+.avs button.sel,.ages button.sel{border-color:var(--violet);background:#ece6ff;box-shadow:0 0 0 3px var(--gold)}
+/* premium */
+.pbadge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(180deg,#ffe066,var(--gold));color:var(--ink);border-radius:20px;padding:2px 10px;font-size:.78rem;margin-left:6px;vertical-align:middle}
+.lcard.prem .num{background:linear-gradient(180deg,#ffe066,var(--gold))!important;color:var(--ink)}
+.perks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.perks li{display:flex;gap:10px;align-items:flex-start;line-height:1.3}
+.codein{text-transform:uppercase;letter-spacing:3px;text-align:center;font-family:monospace}
+/* tableau de bord */
+.kids{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.kid{border:0;border-radius:30px;background:rgba(255,255,255,.18);padding:8px 14px 8px 8px;display:inline-flex;align-items:center;gap:8px;flex:none;min-height:48px;font-size:1rem}
+.kid .av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:1.3rem}
+.kid.on{background:var(--gold);color:var(--ink)}
+.hero{display:flex;align-items:center;gap:14px}
+.bigav{width:70px;height:70px;border-radius:50%;background:#ece6ff;display:grid;place-items:center;font-size:2.6rem;flex:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl{background:var(--paper);color:var(--ink);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tl b{font-family:var(--display);font-size:1.9rem;line-height:1.1}
+.tl b small{display:inline;font-size:.9rem}
+.tl span{color:var(--soft);font-size:.8rem;line-height:1.2}
+.tl.good b{color:var(--green)} .tl.bad b{color:var(--red)}
+.sk{display:flex;flex-direction:column;gap:5px}
+.sk .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar{height:12px;border-radius:8px;background:#e6e1fb;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px}
+.lv{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #e6e1fb}
+.lv .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.lv .st{margin:0;font-size:1rem}
+.lv b{font-size:1rem}
+/* bandeau d'alerte */
+#saveBanner{position:sticky;top:0;z-index:60;max-width:520px;margin:8px auto 0;border-radius:16px;padding:10px 12px;font-size:.88rem;line-height:1.3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#saveBanner.err{background:#c1272d;color:#fff}
+#saveBanner.info{background:#fff3cf;color:#5a4300}
+#saveBanner span{flex:1 1 200px}
+#saveBanner button{border:0;border-radius:12px;padding:8px 12px;font:800 .85rem var(--body);background:#fff;color:var(--ink);min-height:40px}
+.lv .btn2{flex:none;padding:8px 12px;font-size:.85rem;min-height:40px;min-width:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bigst span,.prize{opacity:1!important}}
+</style>
+</head>
+<body>
+
+<div id="saveBanner" role="alert" hidden></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main class="app">
+
+  <!-- ACCUEIL -->
+  <section class="screen home" id="home">
+    <div class="top">
+      <button class="who" id="whoBtn" data-go="profiles" aria-label="Changer d'enfant"><span class="av" id="whoAv">🦊</span><b id="whoName">Enfant</b><span aria-hidden="true">▾</span></button>
+      <button class="rbtn" id="soundBtn" aria-label="Son">🔊</button>
+    </div>
+    <div class="owl-big" id="homeOwl"></div>
+    <h1 class="logo" id="logo" aria-label="CALCUL MAGIQUE"></h1>
+    <p class="sub">Les maths, c'est de la magie !<br>Pour les enfants de 3 à 12 ans</p>
+    <span class="chip" id="rank">⭐ 0</span>
+    <button class="cta" data-go="unis">JOUER</button>
+    <button class="ghost" data-go="treasures">🏆 Mes trésors</button>
+    <button class="ghost sm" data-act="parent">🔐 Espace parent</button>
+    <div class="pin-tip" id="pinTip" hidden>🔐 Protège l'espace parent avec un code à 4 chiffres.<br><button class="btn2" data-act="parent">Créer mon code parental</button></div>
+    <p class="safe">🔒 Sans compte · Sans publicité · Sans paiement</p>
+  </section>
+
+  <!-- UNIVERS -->
+  <section class="screen" id="unis" hidden>
+    <div class="top"><button class="rbtn" data-go="home" aria-label="Retour">←</button><span class="chip" id="starsA">⭐ 0</span></div>
+    <h2 class="title">Choisis ton univers</h2>
+    <div class="cards" id="uniList"></div>
+  </section>
+
+  <!-- NIVEAUX -->
+  <section class="screen" id="levels" hidden>
+    <div class="top"><button class="rbtn" data-go="unis" aria-label="Retour">←</button><span class="chip" id="uniChip"></span></div>
+    <div class="row"><div class="owl-sm" id="lvlOwl"></div><div class="bubble" id="lvlSay">Choisis un niveau. Chaque étoile te rend plus fort !</div></div>
+    <div class="cards" id="lvlList"></div>
+  </section>
+
+  <!-- JEU -->
+  <section class="screen" id="quiz" hidden>
+    <div class="top">
+      <button class="rbtn" data-go="levels" aria-label="Quitter le jeu">✕</button>
+      <div class="pips" id="pips"></div>
+      <span class="chip" id="gstars">⭐ 0</span>
+    </div>
+    <div class="row"><div class="owl-sm" id="qOwl"></div><div class="bubble" id="qSay"></div></div>
+    <div class="qcard">
+      <button class="say" id="sayBtn" aria-label="Écouter la question">🔈</button>
+      <div class="vis" id="vis"></div>
+      <div class="eq" id="eq"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <!-- RESULTAT -->
+  <section class="screen res" id="result" hidden>
+    <div class="owl-big" id="resOwl" style="width:min(50vw,190px)"></div>
+    <h2 class="title" id="resTitle">Bravo !</h2>
+    <div class="bigst" id="resStars"></div>
+    <div class="score" id="resScore"></div>
+    <p class="sub" id="resMsg"></p>
+    <div id="resPrize"></div>
+    <div class="btns">
+      <button class="cta" id="nextBtn" style="font-size:1.5rem;padding:14px 20px">Niveau suivant ▶</button>
+      <button class="ghost" id="againBtn">↻ Rejouer</button>
+      <button class="ghost" data-go="levels">Retour aux niveaux</button>
+    </div>
+  </section>
+
+  <!-- TRESORS -->
+  <section class="screen" id="treasures" hidden>
+    <div class="top"><button class="rbtn" data-go="home" aria-label="Retour">←</button><span class="chip" id="starsT">⭐ 0</span></div>
+    <h2 class="title">Mes trésors magiques</h2>
+    <p class="sub">Gagne 2 étoiles dans un niveau pour trouver son trésor.</p>
+    <div class="cards" id="treasureList"></div>
+  </section>
+
+  <!-- CODE PARENTAL -->
+  <section class="screen" id="gate" hidden><div id="gateBody" style="display:contents"></div></section>
+  <!-- QUI JOUE -->
+  <section class="screen" id="profiles" hidden>
+    <div class="top"><button class="rbtn" data-go="home" aria-label="Retour">←</button><span class="chip">👨‍👩‍👧 Profils</span></div>
+    <div id="profBody" style="display:contents"></div>
+  </section>
+  <!-- PROFIL (créer / modifier) -->
+  <section class="screen" id="edit" hidden><div id="editBody" style="display:contents"></div></section>
+  <!-- ESPACE PARENT -->
+  <section class="screen" id="parent" hidden><div id="parentBody" style="display:contents"></div></section>
+  <!-- PREMIUM -->
+  <section class="screen" id="premium" hidden><div id="premBody" style="display:contents"></div></section>
+  <!-- SAUVEGARDE -->
+  <section class="screen" id="backup" hidden><div id="backupBody" style="display:contents"></div></section>
+</main>
+
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function opts(ans, n, near){
+  const set = new Set([ans]);
+  const cand = shuffle((near || []).filter(v => v >= 0 && v !== ans)).concat(shuffle([ans + 1, ans - 1, ans + 2, ans - 2, ans + 10, ans - 10, ans + 3, ans - 3].filter(v => v >= 0 && v !== ans)));
+  for (const v of cand){ if (set.size >= n) break; set.add(v); }
+  for (let k = 1; set.size < n; k++) set.add(ans + k);
+  return shuffle([...set]);
+}
+
+/* ---------- sauvegarde locale (uniquement sur cet appareil, aucune donnée en ligne) ---------- */
+const KEY1 = 'calcul-magique-v1', KEY2 = 'calcul-magique-v2', KEY_BAD = 'calcul-magique-v2-abime-', KEY_OLDSAFE = 'calcul-magique-avant-restauration', COPY_PREFIX = 'calcul-magique-copie-', MAX_KIDS = 6;
+const AVATARS = ['🦊', '🐼', '🐯', '🦁', '🐸', '🐵', '🦄', '🐧', '🐰', '🐻', '🐙', '🦖'];
+const SKILL_IDS = ['comptage', 'addition', 'soustraction', 'multiplication', 'division', 'manquant', 'priorites'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const newId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const fmtDate = t => t ? new Date(t).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : 'date inconnue';
+
+/* SHA-256 (sert aux sommes de contrôle et à l'ancien format du code parental) */
+const SHA_K = [], SHA_H = [];
+(function(){ let n = 2, c = 0; const prime = x => { for (let i = 2; i * i <= x; i++) if (x % i === 0) return false; return true; };
+  while (c < 64){ if (prime(n)){ if (c < 8) SHA_H[c] = (Math.pow(n, .5) % 1) * 4294967296 | 0; SHA_K[c] = (Math.pow(n, 1 / 3) % 1) * 4294967296 | 0; c++; } n++; } })();
+function sha256(str){
+  const rr = (v, a) => (v >>> a) | (v << (32 - a)), bytes = Array.from(new TextEncoder().encode(str)), len = bytes.length * 8;
+  bytes.push(0x80); while (bytes.length % 64 !== 56) bytes.push(0);
+  bytes.push(0, 0, 0, 0, (len >>> 24) & 255, (len >>> 16) & 255, (len >>> 8) & 255, len & 255);
+  let h = SHA_H.slice();
+  for (let o = 0; o < bytes.length; o += 64){
+    const w = new Array(64);
+    for (let i = 0; i < 16; i++) w[i] = (bytes[o + 4 * i] << 24) | (bytes[o + 4 * i + 1] << 16) | (bytes[o + 4 * i + 2] << 8) | bytes[o + 4 * i + 3];
+    for (let i = 16; i < 64; i++){ const s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3), s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10); w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0; }
+    let [a, b, c, d, e, f, g, hh] = h;
+    for (let i = 0; i < 64; i++){
+      const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25), ch = (e & f) ^ (~e & g), t1 = (hh + S1 + ch + SHA_K[i] + w[i]) | 0;
+      const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22), mj = (a & b) ^ (a & c) ^ (b & c), t2 = (S0 + mj) | 0;
+      hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    h = [(h[0] + a) | 0, (h[1] + b) | 0, (h[2] + c) | 0, (h[3] + d) | 0, (h[4] + e) | 0, (h[5] + f) | 0, (h[6] + g) | 0, (h[7] + hh) | 0];
+  }
+  return h.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+/* nettoyage : tout ce qui vient du stockage ou d'un code collé est vérifié avant d'être utilisé */
+const cleanNum = (v, max) => { v = Math.floor(+v); return isFinite(v) && v > 0 ? Math.min(v, max || 1000000) : 0; };
+function cleanStars(o){ const out = {}; if (o && typeof o === 'object') for (const k of Object.keys(o)) if (/^[0-3]-[0-2]$/.test(k)){ const n = Math.floor(+o[k]); if (n >= 1 && n <= 3) out[k] = n; } return out; }
+function cleanSkills(o){ const out = {}; if (o && typeof o === 'object') for (const k of SKILL_IDS){ const s = o[k]; if (s && typeof s === 'object'){ const v = {ok: cleanNum(s.ok), half: cleanNum(s.half), ko: cleanNum(s.ko)}; if (v.ok + v.half + v.ko) out[k] = v; } } return out; }
+function cleanLevels(o){ const out = {}; if (o && typeof o === 'object') for (const k of Object.keys(o)) if (/^[0-3]-[0-2]$/.test(k) && o[k] && typeof o[k] === 'object'){ const s = o[k]; out[k] = {played: cleanNum(s.played), ok: cleanNum(s.ok), half: cleanNum(s.half), ko: cleanNum(s.ko)}; } return out; }
+/* un profil n'est jamais supprimé en silence : un nom manquant devient « Enfant » */
+function cleanProfile(p){
+  if (!p || typeof p !== 'object') return null;
+  const name = String(p.name || '').replace(/\s+/g, ' ').trim().slice(0, 12) || 'Enfant';
+  return {id: String(p.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 20) || newId(), name, avatar: AVATARS.includes(p.avatar) ? p.avatar : AVATARS[0],
+    age: Math.min(12, Math.max(3, Math.floor(+p.age) || 6)), stars: cleanStars(p.stars), skills: cleanSkills(p.skills), levels: cleanLevels(p.levels), created: +p.created || Date.now(), last: +p.last || 0};
+}
+const zeroLock = () => ({fails: 0, until: 0, set: 0, dur: 0, level: 0});
+const cleanLicense = l => (l && typeof l.token === 'string' && /^CMP1\.[A-Za-z0-9_-]{10,600}\.[A-Za-z0-9_-]{86}$/.test(l.token.trim())) ? {token: l.token.trim()} : null;
+function fixDb(d){
+  const out = {v: 2, sound: d.sound !== false, premium: d.premium === true, license: cleanLicense(d.license), pin: null, profiles: [], current: null, legacy: null, lock: zeroLock()};
+  const pn = d.pin;
+  if (pn && typeof pn.salt === 'string' && /^[0-9a-f]{1,64}$/.test(pn.salt) && /^[0-9a-f]{64}$/.test(pn.hash || '')) out.pin = pn.v === 2 ? {v: 2, salt: pn.salt, it: Math.min(1000000, Math.max(10000, Math.floor(+pn.it) || 150000)), hash: pn.hash} : {v: 1, salt: pn.salt, hash: pn.hash};
+  (Array.isArray(d.profiles) ? d.profiles : []).slice(0, MAX_KIDS).forEach(p => { const c = cleanProfile(p); if (c && !out.profiles.some(x => x.id === c.id)) out.profiles.push(c); });
+  out.current = out.profiles.some(p => p.id === d.current) ? d.current : (out.profiles[0] ? out.profiles[0].id : null);
+  if (d.legacy && Object.keys(cleanStars(d.legacy.stars)).length) out.legacy = {stars: cleanStars(d.legacy.stars)};
+  if (d.lock && typeof d.lock === 'object') out.lock = {fails: cleanNum(d.lock.fails, 9), until: +d.lock.until || 0, set: +d.lock.set || 0, dur: cleanNum(d.lock.dur, 86400), level: cleanNum(d.lock.level, 9)};
+  return out;
+}
+
+/* ---- lecture / écriture : chaque écriture est relue, un échec est visible ---- */
+let storageOK = true, stale = false, bootNotes = [];
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+function lsSet(k, v){ try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch (e) { return false; } }
+const parseV2 = raw => { try { const d = JSON.parse(raw); if (d && typeof d === 'object' && d.v === 2) return d; } catch (e) {} return null; };
+function readCopy(raw){
+  try { const o = JSON.parse(raw);
+    if (o && o.data && o.data.v === 2 && Array.isArray(o.data.profiles)) return {t: +o.t || 0, why: String(o.why || '').slice(0, 40), data: o.data};
+    if (o && o.v === 2 && Array.isArray(o.profiles)) return {t: 0, why: 'ancienne-copie', data: o}; } catch (e) {}
+  return null;
+}
+function listCopies(){
+  const out = [];
+  try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i);
+    if (k && (k.startsWith(COPY_PREFIX) || k === KEY_OLDSAFE)){ const c = readCopy(localStorage.getItem(k)); if (c) out.push(Object.assign({key: k}, c)); } } } catch (e) {}
+  return out.sort((a, b) => b.t - a.t);
+}
+/* copie de sécurité : jamais supprimée automatiquement ; renvoie sa clé, ou null si elle n'a pas pu être écrite */
+function makeCopy(why){
+  const key = COPY_PREFIX + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+  return lsSet(key, JSON.stringify({t: Date.now(), why, data: db})) ? key : null;
+}
+function autoCopy(){
+  if (!db.profiles.length) return;
+  const cs = listCopies(), autos = cs.filter(c => c.why === 'auto');
+  if (autos.length >= 60) return;
+  const today = new Date().toDateString(), last = autos[0];
+  if (last && new Date(last.t).toDateString() === today) return;
+  const sig = JSON.stringify(db.profiles);
+  if (cs[0] && JSON.stringify(cs[0].data.profiles) === sig) return;
+  makeCopy('auto');
+}
+function loadDb(){
+  const raw = lsGet(KEY2);
+  if (raw){
+    const d = parseV2(raw);
+    if (d){
+      const f = fixDb(d);
+      if (Array.isArray(d.profiles) && Math.min(d.profiles.length, 40) > f.profiles.length && d.profiles.length <= MAX_KIDS){ lsSet(KEY_BAD + Date.now(), raw); bootNotes.push('Certaines données étaient invalides. Elles ont été corrigées et l\'original est gardé de côté.'); }
+      return f;
+    }
+    /* données illisibles ou d'une autre version : on les garde de côté, on ne les écrase jamais */
+    lsSet(KEY_BAD + Date.now(), raw);
+    const c = listCopies()[0];
+    if (c){ bootNotes.push('Les données de cet appareil étaient abîmées. Elles ont été gardées de côté et la copie de sécurité du ' + fmtDate(c.t) + ' a été reprise.'); return fixDb(c.data); }
+    bootNotes.push('Les données de cet appareil étaient abîmées. Elles ont été gardées de côté, mais aucune copie de sécurité n\'a été trouvée.');
+  }
+  const base = fixDb({});
+  const raw1 = lsGet(KEY1);
+  if (raw1){ try { const s = JSON.parse(raw1); if (s){ if (typeof s.sound === 'boolean') base.sound = s.sound; const st = cleanStars(s.stars); if (Object.keys(st).length) base.legacy = {stars: st}; } } catch (e) {} }
+  else if (!raw){ const c = listCopies()[0]; if (c){ bootNotes.push('Les données principales étaient absentes : la copie de sécurité du ' + fmtDate(c.t) + ' a été reprise.'); return fixDb(c.data); } }
+  return base;
+}
+let db = loadDb();
+function persist(){
+  if (stale) return false;
+  const ok = lsSet(KEY2, JSON.stringify(db));
+  storageOK = ok; showBanner();
+  return ok;
+}
+const P = () => db.profiles.find(p => p.id === db.current) || null;
+
+/* ---- bandeau d'alerte visible (échec d'enregistrement, données modifiées ailleurs, informations) ---- */
+function showBanner(){
+  const b = $('saveBanner'); if (!b) return;
+  let html = '';
+  if (stale) html = '<span>⚠️ Les données ont été modifiées dans une autre fenêtre. Recharge l\'appli pour ne rien écraser.</span><button data-act="reloadapp">Recharger</button>';
+  else if (!storageOK) html = '<span>⚠️ La progression ne peut pas être enregistrée sur cet appareil (mémoire pleine ou navigation privée). Ce que l\'enfant gagne maintenant risque d\'être perdu.</span><button data-act="retrysave">Réessayer</button><button data-act="parent">Sauvegarder</button>';
+  else if (bootNotes.length) html = '<span>ℹ️ ' + esc(bootNotes[0]) + '</span><button data-act="closebanner">OK</button>';
+  b.className = (stale || !storageOK) ? 'err' : 'info'; b.innerHTML = html; b.hidden = !html;
+}
+window.addEventListener('storage', e => { if (e.key === KEY2 && e.newValue !== JSON.stringify(db)){ stale = true; showBanner(); } });
+const flush = () => { if (!stale && db.profiles.length) persist(); };
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+
+/* ---------- mascotte : Orion le hibou magicien ---------- */
+function owl(mood){
+  mood = mood || 'happy';
+  const dx = mood === 'think' ? 5 : 0, dy = mood === 'think' ? -4 : 0;
+  const eyes = mood === 'cheer'
+    ? '<path d="M58 102 Q78 78 98 102" fill="none" stroke="#241a5c" stroke-width="6" stroke-linecap="round"/><path d="M102 102 Q122 78 142 102" fill="none" stroke="#241a5c" stroke-width="6" stroke-linecap="round"/>'
+    : `<circle cx="78" cy="98" r="25" fill="#fff6e4" stroke="#d9a15e" stroke-width="3"/><circle cx="122" cy="98" r="25" fill="#fff6e4" stroke="#d9a15e" stroke-width="3"/>
+       <circle cx="${78 + dx}" cy="${98 + dy}" r="15" fill="#2f7de1"/><circle cx="${122 + dx}" cy="${98 + dy}" r="15" fill="#2f7de1"/>
+       <circle cx="${78 + dx}" cy="${98 + dy}" r="8.5" fill="#241a5c"/><circle cx="${122 + dx}" cy="${98 + dy}" r="8.5" fill="#241a5c"/>
+       <circle cx="${73 + dx}" cy="${92 + dy}" r="4" fill="#fff"/><circle cx="${117 + dx}" cy="${92 + dy}" r="4" fill="#fff"/>`;
+  const brow = mood === 'think' ? '<path d="M104 71 Q124 62 144 72" fill="none" stroke="#7a4a1d" stroke-width="5" stroke-linecap="round"/>' : '';
+  return `<svg class="owl" data-mood="${mood}" viewBox="0 -24 200 262" role="img" aria-label="Orion, le hibou magicien">
+    <ellipse cx="100" cy="230" rx="46" ry="6" fill="rgba(0,0,0,.22)"/>
+    <ellipse cx="80" cy="222" rx="17" ry="8" fill="#ff9b2f"/><ellipse cx="120" cy="222" rx="17" ry="8" fill="#ff9b2f"/>
+    <ellipse cx="100" cy="152" rx="60" ry="68" fill="#c98b4e"/>
+    <ellipse cx="100" cy="166" rx="40" ry="48" fill="#ffe9c7"/>
+    <path d="M78 150q6 9 12 0M100 150q6 9 12 0M122 150q-6 9 -12 0M88 172q6 9 12 0M110 172q6 9 12 0M78 194q6 9 12 0M100 194q6 9 12 0" fill="none" stroke="#e6c18f" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="100" cy="100" rx="58" ry="50" fill="#c98b4e"/>
+    <g class="wl"><ellipse cx="44" cy="154" rx="16" ry="40" transform="rotate(14 44 154)" fill="#a86a30"/></g>
+    ${eyes}${brow}
+    <path d="M91 114 L109 114 L100 132 Z" fill="#ff9b2f" stroke="#d9741a" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="58" cy="118" r="8" fill="#ff7aa8" opacity=".55"/><circle cx="142" cy="118" r="8" fill="#ff7aa8" opacity=".55"/>
+    <ellipse cx="100" cy="62" rx="66" ry="13" fill="#2b1d78"/>
+    <path d="M56 62 C70 38 84 14 108 -6 C116 -12 128 -4 124 8 C120 22 132 44 144 62 Z" fill="#3b2a9c"/>
+    <path d="M58 55 Q100 68 142 55 L145 64 Q100 77 55 64 Z" fill="#ffc83d"/>
+    <text x="88" y="38" font-size="17" fill="#ffc83d" font-family="sans-serif">★</text><text x="112" y="26" font-size="11" fill="#fff" font-family="sans-serif">★</text>
+    <circle cx="124" cy="6" r="6" fill="#ffc83d"/>
+    <g class="wr"><ellipse cx="156" cy="154" rx="16" ry="40" transform="rotate(-14 156 154)" fill="#a86a30"/>
+      <line x1="160" y1="132" x2="190" y2="84" stroke="#5a2f9e" stroke-width="6" stroke-linecap="round"/>
+      <line x1="160" y1="132" x2="165" y2="124" stroke="#ffc83d" stroke-width="7" stroke-linecap="round"/>
+      <text class="spark" x="190" y="86" font-size="30" text-anchor="middle">✨</text></g>
+  </svg>`;
+}
+function setOwl(id, mood){ $(id).innerHTML = owl(mood); }
+
+/* ---------- sons et voix ---------- */
+let ac = null;
+function audio(){ if (!db.sound) return null; if (!ac){ try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, t0, d, type, v){ const a = audio(); if (!a) return; const o = a.createOscillator(), g = a.createGain(); o.type = type || 'triangle'; o.frequency.value = f;
+  g.gain.setValueAtTime(v || .16, a.currentTime + t0); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + t0 + d); o.connect(g).connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + d + .02); }
+const sfx = {
+  tap: () => tone(520, 0, .06, 'sine', .08),
+  good: () => { tone(660, 0, .12); tone(880, .1, .12); tone(1320, .2, .3); },
+  bad: () => { tone(260, 0, .22, 'sine', .15); tone(210, .14, .3, 'sine', .13); },
+  win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .12, i === 6 ? .6 : .14, 'square', .07))
+};
+function speak(text){
+  if (!db.sound) return;
+  try {
+    const s = window.speechSynthesis; if (!s) return; s.cancel();
+    const t = text.replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ').replace(/\?/g, ' combien ?');
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9; u.pitch = 1.15;
+    const v = s.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; s.speak(u);
+  } catch (e) {}
+}
+
+/* ---------- les exercices ---------- */
+const ITEMS = [{e: '🍎', n: 'pommes'}, {e: '⭐', n: 'étoiles'}, {e: '🐟', n: 'poissons'}, {e: '🎈', n: 'ballons'}, {e: '🍓', n: 'fraises'}, {e: '🐥', n: 'poussins'}, {e: '🦋', n: 'papillons'}];
+const grp = (e, n, gone) => '<span class="grp">' + Array.from({length: n}, (_, i) => `<span class="${gone && i >= n - gone ? 'gone' : ''}">${e}</span>`).join('') + '</span>';
+const Q = (q, ans, extra) => Object.assign({q, ans, say: q.replace('= ?', '')}, extra);
+const gCount = max => () => { const n = R(1, max), it = pick(ITEMS); return {txt: `Combien y a-t-il de ${it.n} ?`, vis: grp(it.e, n), q: `${n} ${it.e}`, ans: n, say: `Combien y a-t-il de ${it.n} ?`, near: [n + 1, n - 1]}; };
+const gAddPic = () => { const a = R(1, 4), b = R(1, 5 - a), it = pick(ITEMS); return {vis: grp(it.e, a) + '<span class="op">+</span>' + grp(it.e, b), q: `${a} + ${b} = ?`, ans: a + b, say: `${a} plus ${b}, ça fait combien ?`}; };
+const gMixPic = () => { const it = pick(ITEMS);
+  if (Math.random() < .5){ const a = R(2, 6), b = R(2, 10 - a); return {vis: grp(it.e, a) + '<span class="op">+</span>' + grp(it.e, b), q: `${a} + ${b} = ?`, ans: a + b, say: `${a} plus ${b}, ça fait combien ?`}; }
+  const a = R(3, 7), b = R(1, a - 1); return {vis: grp(it.e, a, b), q: `${a} − ${b} = ?`, ans: a - b, say: `${a} moins ${b}, ça fait combien ?`}; };
+const addSub = (max, minB) => () => { if (Math.random() < .55){ const a = R(1, max - 1), b = R(minB || 1, max - a); return Q(`${a} + ${b} = ?`, a + b); } const a = R(Math.min(4, max), max), b = R(minB || 1, a); return Q(`${a} − ${b} = ?`, a - b); };
+const gMissing = () => { const t = pick([10, 20]), a = R(2, t - 3); return Q(`${a} + ? = ${t}`, t - a, {say: `${a} plus combien font ${t} ?`}); };
+const g50 = () => { const k = Math.random(); if (k < .2) return gMissing();
+  if (k < .6){ const a = R(11, 39), b = R(5, 50 - a); return Q(`${a} + ${b} = ?`, a + b); } const a = R(20, 50), b = R(5, a - 4); return Q(`${a} − ${b} = ?`, a - b); };
+const g100 = () => { if (Math.random() < .5){ const a = R(20, 70), b = R(10, 100 - a); return Q(`${a} + ${b} = ?`, a + b); } const a = R(30, 100), b = R(10, a - 5); return Q(`${a} − ${b} = ?`, a - b); };
+const tables = (list, nMax) => () => { const t = pick(list), n = R(2, nMax), k = Math.random();
+  if (k < .5) return Q(`${t} × ${n} = ?`, t * n, {near: [t * (n + 1), t * (n - 1), t + n]});
+  if (k < .85) return Q(`${t * n} ÷ ${t} = ?`, n, {near: [n + 1, n - 1, t]});
+  return Q(`${t} × ? = ${t * n}`, n, {say: `${t} fois combien font ${t * n} ?`}); };
+const big1 = () => { if (Math.random() < .55){ const a = R(12, 49), b = R(3, 9); return Q(`${a} × ${b} = ?`, a * b, {near: [Math.floor(a / 10) * 10 * b, a * b + 10, a * b - 10]}); } const d = R(3, 9), q = R(12, 49); return Q(`${d * q} ÷ ${d} = ?`, q, {near: [q + 10, q - 10, q + 1]}); };
+const big2 = () => { const k = Math.random();
+  if (k < .3){ const a = R(120, 780), b = R(110, 999 - a); return Q(`${a} + ${b} = ?`, a + b); }
+  if (k < .55){ const a = R(300, 999), b = R(100, a - 50); return Q(`${a} − ${b} = ?`, a - b); }
+  const a = R(6, 12), b = R(6, 12); return Q(`${a} × ${b} = ?`, a * b, {near: [a * (b + 1), a * (b - 1)]}); };
+const big3 = () => { const k = Math.random();
+  if (k < .3){ const a = R(12, 25), b = R(11, 19); return Q(`${a} × ${b} = ?`, a * b, {near: [a * b + 10, a * b - 10, a * b + a]}); }
+  if (k < .55){ const d = R(6, 12), q = R(11, 25); return Q(`${d * q} ÷ ${d} = ?`, q, {near: [q + 10, q - 1, q + 1]}); }
+  if (k < .8){ const a = R(2, 9), b = R(2, 9), c = R(2, 9); return Q(`${a} + ${b} × ${c} = ?`, a + b * c, {near: [(a + b) * c], say: `${a} plus ${b} fois ${c}, ça fait combien ?`}); }
+  const a = R(2, 9), b = R(2, 9), c = R(2, 9); return Q(`(${a} + ${b}) × ${c} = ?`, (a + b) * c, {near: [a + b * c], say: `parenthèse ${a} plus ${b} fermée, fois ${c}, ça fait combien ?`}); };
+
+const UNIS = [
+  {age: '3–5 ans', name: 'Forêt des Lucioles', emoji: '🌳', desc: 'Compter et additionner avec des images', c1: '#2bbf7a', c2: '#0b4f45', n: 3,
+   levels: [{name: 'Compte avec moi', desc: 'Compter jusqu\'à 5', gen: gCount(5), prize: ['🍄', 'Champignon doré']}, {name: 'Ajoute les amis', desc: 'Petites additions en images', gen: gAddPic, prize: ['🦋', 'Papillon lumineux']}, {name: 'Plus ou moins', desc: 'Additions et soustractions en images', gen: gMixPic, prize: ['🌈', 'Arc-en-ciel magique']}]},
+  {age: '6–7 ans', name: 'Château des Étoiles', emoji: '🏰', desc: 'Additions et soustractions jusqu\'à 50', c1: '#ff77c0', c2: '#4a2090', n: 4,
+   levels: [{name: 'La tour de 10', desc: 'Calculs jusqu\'à 10', gen: addSub(10), prize: ['👑', 'Couronne royale']}, {name: 'Le pont de 20', desc: 'Calculs jusqu\'à 20', gen: addSub(20, 2), prize: ['🗝️', 'Clé enchantée']}, {name: 'La salle des 50', desc: 'Calculs jusqu\'à 50', gen: g50, prize: ['🐉', 'Bébé dragon']}]},
+  {age: '8–10 ans', name: 'Océan des Perles', emoji: '🌊', desc: 'Calculs jusqu\'à 100 et tables de multiplication', c1: '#20c2f0', c2: '#16318f', n: 4,
+   levels: [{name: 'Le récif', desc: 'Additions et soustractions jusqu\'à 100', gen: g100, prize: ['🐚', 'Coquillage nacré']}, {name: 'Le banc de poissons', desc: 'Tables de 2, 3, 4, 5 et 10', gen: tables([2, 3, 4, 5, 10], 10), prize: ['🐬', 'Dauphin ami']}, {name: 'Le trésor englouti', desc: 'Toutes les tables, de 2 à 9', gen: tables([2, 3, 4, 5, 6, 7, 8, 9], 10), prize: ['🐙', 'Poulpe savant']}]},
+  {age: '11–12 ans', name: 'Galaxie Magique', emoji: '🪐', desc: 'Grands nombres, divisions et priorités', c1: '#ff7a4d', c2: '#34177f', n: 4,
+   levels: [{name: 'La Lune', desc: 'Multiplications et divisions à 2 chiffres', gen: big1, prize: ['🚀', 'Fusée turbo']}, {name: 'Mars', desc: 'Grands nombres et tables jusqu\'à 12', gen: big2, prize: ['☄️', 'Comète filante']}, {name: 'Le trou noir', desc: 'Priorités de calcul et défis', gen: big3, prize: ['🔮', 'Boule de cristal']}]}
+];
+const PRAISE = ['Bravo, petit magicien !', 'Abracadabra, c\'est juste !', 'Super, une étoile !', 'Magique !', 'Tu es fantastique !', 'Excellent !'];
+const RANKS = [[0, 'Apprenti magicien'], [6, 'Magicien'], [18, 'Grand magicien'], [30, 'Archimage']];
+
+/* ---------- progression ---------- */
+const sk = (u, l) => u + '-' + l;
+const starsOf = (u, l) => { const p = P(); return p ? (p.stars[sk(u, l)] || 0) : 0; };
+const totalStars = () => { const p = P(); return p ? Object.values(p.stars).reduce((a, b) => a + b, 0) : 0; };
+const uniStars = u => UNIS[u].levels.reduce((t, _, l) => t + starsOf(u, l), 0);
+const unlocked = (u, l) => l === 0 || starsOf(u, l - 1) >= 1;
+/* Premium : l'univers 1 (Forêt) est gratuit. Un niveau déjà gagné reste TOUJOURS rejouable : on ne retire jamais ce qu'un enfant a obtenu. */
+const FREE_UNIS = [0];
+const isPrem = () => db.premium === true || licenseOK;
+const canPlay = (u, l) => unlocked(u, l) && (FREE_UNIS.includes(u) || isPrem() || starsOf(u, l) >= 1);
+const premLocked = (u, l) => unlocked(u, l) && !canPlay(u, l);
+/* ---------- Premium : licences signées (version provisoire) ----------
+   L'appli ne contient QUE une clé de vérification publique : elle permet de contrôler une licence, jamais d'en fabriquer.
+   La clé de fabrication n'est pas dans l'appli. Ce système est provisoire : il n'empêche pas un utilisateur très motivé
+   de modifier sa propre copie. Seul un achat vérifié par un serveur (Google Play) pourra l'empêcher. */
+const LICENSE_KEYS = {dev1: {"kty":"EC","crv":"P-256","x":"HlnncJcGLvdkQ3rvqUEzxJHFukHUXXTzdasVR7EYI-U","y":"TrNGSG2Y9VptmKbxiqvmPPuv9k7M05UX1ReUgU93tKA"}};
+let licenseOK = false, licInfo = null;
+const unb64u = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+async function verifyLicense(token){
+  try {
+    if (!(window.crypto && crypto.subtle)) return null;
+    const m = /^CMP1\.([A-Za-z0-9_-]{10,600})\.([A-Za-z0-9_-]{86})$/.exec(String(token || '').trim()); if (!m) return null;
+    const sig = unb64u(m[2]); if (sig.length !== 64) return null;
+    const p = JSON.parse(new TextDecoder().decode(unb64u(m[1])));
+    if (!p || p.v !== 1 || p.p !== 'premium' || !Object.prototype.hasOwnProperty.call(LICENSE_KEYS, p.kid)) return null;
+    const key = await crypto.subtle.importKey('jwk', LICENSE_KEYS[p.kid], {name: 'ECDSA', namedCurve: 'P-256'}, false, ['verify']);
+    const ok = await crypto.subtle.verify({name: 'ECDSA', hash: 'SHA-256'}, key, sig, new TextEncoder().encode('CMP1.' + m[1]));
+    return ok ? {id: String(p.id || '').slice(0, 24), iat: String(p.iat || '').slice(0, 10)} : null;
+  } catch (e) { return null; }
+}
+async function refreshLicense(){ licInfo = db.license ? await verifyLicense(db.license.token) : null; licenseOK = !!licInfo; }
+
+const rankName = () => RANKS.filter(r => totalStars() >= r[0]).pop()[1];
+const starStr = (n, max) => Array.from({length: max || 3}, (_, i) => `<span class="${i < n ? '' : 'off'}">⭐</span>`).join('');
+function theme(u){ const r = document.documentElement.style; if (u === null){ r.setProperty('--u1', '#3b2a9c'); r.setProperty('--u2', '#150f3d'); } else { r.setProperty('--u1', UNIS[u].c1); r.setProperty('--u2', UNIS[u].c2); } }
+
+/* ---------- navigation ---------- */
+const SCREENS = ['home', 'unis', 'levels', 'quiz', 'result', 'treasures', 'gate', 'profiles', 'edit', 'parent', 'backup', 'premium'];
+let curUni = 0;
+function go(id){
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (id === 'home' || id === 'unis' || id === 'levels' || id === 'profiles') parentOK = false;
+  if ((id === 'parent' || id === 'backup' || (id === 'edit' && db.profiles.length)) && !parentOK){ openGate(() => go(id)); return; }
+  if (!P() && id !== 'edit' && id !== 'gate'){ startEdit(null); return; }
+  SCREENS.forEach(s => $(s).hidden = s !== id);
+  window.scrollTo(0, 0);
+  if (id === 'home'){ theme(null); renderHome(); }
+  if (id === 'unis'){ theme(null); renderUnis(); }
+  if (id === 'levels'){ theme(curUni); renderLevels(); }
+  if (id === 'treasures'){ theme(null); renderTreasures(); }
+  if (['gate', 'profiles', 'edit', 'parent', 'backup', 'premium'].includes(id)) theme(null);
+  if (id === 'premium') renderPremium();
+  if (id === 'profiles') renderProfiles();
+  if (id === 'edit') renderEdit();
+  if (id === 'parent') renderParent();
+  if (id === 'backup') renderBackup();
+}
+function renderHome(){
+  const p = P();
+  $('rank').textContent = '⭐ ' + totalStars() + ' · ' + rankName();
+  if (p){ $('whoAv').textContent = p.avatar; $('whoName').textContent = p.name; }
+  $('pinTip').hidden = !!db.pin || !p;
+  $('soundBtn').textContent = db.sound ? '🔊' : '🔇';
+  setOwl('homeOwl', 'happy');
+}
+function renderUnis(){
+  $('starsA').textContent = '⭐ ' + totalStars();
+  $('uniList').innerHTML = UNIS.map((U, i) => `<button class="ucard" data-uni="${i}" style="background:linear-gradient(135deg,${U.c1},${U.c2})">
+    <span class="uemoji">${U.emoji}</span><span><span class="age">${U.age}</span>${!FREE_UNIS.includes(i) && !isPrem() ? '<span class="pbadge">💎 Premium</span>' : ''}<h3>${U.name}</h3><p>${U.desc}</p><p>⭐ ${uniStars(i)} / 9</p></span></button>`).join('');
+}
+function renderLevels(){
+  const U = UNIS[curUni];
+  $('uniChip').textContent = U.emoji + ' ' + U.name;
+  setOwl('lvlOwl', 'happy');
+  $('lvlList').innerHTML = U.levels.map((L, l) => { const ok = unlocked(curUni, l), pl = premLocked(curUni, l);
+    return `<button class="lcard ${ok ? '' : 'lock'} ${pl ? 'prem' : ''}" data-lvl="${l}" ${ok ? '' : 'aria-disabled="true"'}>
+      <span class="num" style="background:${U.c2}">${ok ? (pl ? '💎' : l + 1) : '🔒'}</span><span><h3>${L.name}</h3><p>${pl ? 'Avec Premium' : L.desc}</p></span>
+      <span class="st">${starStr(starsOf(curUni, l))}</span></button>`; }).join('');
+}
+function renderTreasures(){
+  $('starsT').textContent = '⭐ ' + totalStars();
+  $('treasureList').innerHTML = UNIS.map((U, u) => `<div class="tgroup"><h3>${U.emoji} ${U.name}</h3><div class="tgrid">` +
+    U.levels.map((L, l) => starsOf(u, l) >= 2 ? `<div class="tile"><b>${L.prize[0]}</b>${L.prize[1]}</div>` : `<div class="tile lockt"><b>${L.prize[0]}</b>À trouver</div>`).join('') + '</div></div>').join('');
+}
+
+/* ---------- le jeu ---------- */
+const G = {u: 0, l: 0, qs: [], i: 0, tries: 0, ok: 0, res: [], locked: false};
+const COLORS = [['#2f7de1', '#1b57a8'], ['#e0398a', '#a02165'], ['#e8710a', '#a64f00'], ['#7c4de0', '#5530a6']];
+function buildQs(u, l){ const gen = UNIS[u].levels[l].gen, seen = new Set(), out = []; for (let g = 0; out.length < 8 && g < 300; g++){ const q = gen(); if (seen.has(q.q)) continue; seen.add(q.q); out.push(q); } return out; }
+function startLevel(u, l){
+  Object.assign(G, {u, l, qs: buildQs(u, l), i: 0, tries: 0, ok: 0, res: [], locked: false});
+  noteLevel(); persist();
+  theme(u); SCREENS.forEach(s => $(s).hidden = s !== 'quiz'); window.scrollTo(0, 0); renderQ();
+}
+function say(txt, mood){ $('qSay').textContent = txt; setOwl('qOwl', mood || 'happy'); }
+function renderQ(){
+  const q = G.qs[G.i]; G.tries = 0; G.locked = false;
+  $('pips').innerHTML = G.qs.map((_, i) => `<span class="pip ${G.res[i] || (i === G.i ? 'now' : '')}"></span>`).join('');
+  $('gstars').textContent = '⭐ ' + G.ok;
+  $('vis').innerHTML = q.vis || ''; $('vis').hidden = !q.vis;
+  const eq = $('eq'); eq.textContent = q.txt || q.q; eq.className = 'eq' + (q.txt ? ' txt' : '');
+  if (q.txt) eq.textContent = q.txt;
+  const n = G.u === 0 ? 3 : 4, vals = opts(q.ans, n, q.near);
+  const box = $('choices'); box.className = 'choices' + (n === 3 ? ' three' : '');
+  box.innerHTML = vals.map((v, i) => `<button class="choice" data-v="${v}" style="--bc:${COLORS[i % 4][0]};--bd:${COLORS[i % 4][1]}">${v}</button>`).join('');
+  say(G.i === 0 ? 'Touche la bonne réponse !' : pick(['À toi de jouer !', 'Voyons cette question…', 'Tu peux le faire !', 'Réfléchis bien…']));
+  if (G.u === 0) speak(q.say);
+}
+function burst(el, n){
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < n; i++){ const s = document.createElement('span'); s.className = 'fly'; s.textContent = pick(['⭐', '✨', '🌟']);
+    s.style.left = cx + 'px'; s.style.top = cy + 'px'; const a = Math.random() * 6.28, d = 70 + Math.random() * 90;
+    s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d - 40 + 'px'); document.body.appendChild(s); setTimeout(() => s.remove(), 1000); }
+}
+function answer(btn){
+  if (G.locked || btn.disabled) return;
+  const q = G.qs[G.i], v = +btn.dataset.v;
+  if (v === q.ans){
+    G.locked = true; btn.classList.add('ok'); sfx.good();
+    rec(q, G.tries === 0 ? 'ok' : 'half');
+    if (G.tries === 0){ G.ok++; G.res[G.i] = 'ok'; burst(btn, 9); const g = $('gstars'); g.textContent = '⭐ ' + G.ok; g.classList.remove('bump'); void g.offsetWidth; g.classList.add('bump'); }
+    else { G.res[G.i] = 'half'; burst(btn, 4); }
+    say(pick(PRAISE), 'cheer'); setTimeout(next, 1150);
+  } else {
+    G.tries++; btn.classList.add('no'); btn.disabled = true; sfx.bad();
+    if (G.tries >= 2){
+      G.locked = true; G.res[G.i] = 'ko'; rec(q, 'ko');
+      document.querySelectorAll('.choice').forEach(b => { if (+b.dataset.v === q.ans) b.classList.add('ok'); });
+      say('La réponse était ' + q.ans + '. On continue, tu vas y arriver !', 'think'); setTimeout(next, 1900);
+    } else say('Presque ! Essaie encore.', 'think');
+  }
+}
+function next(){ G.i++; if (G.i >= G.qs.length) finish(); else renderQ(); }
+function finish(){
+  const c = G.ok, st = c >= 7 ? 3 : c >= 5 ? 2 : c >= 3 ? 1 : 0, U = UNIS[G.u], L = U.levels[G.l], prev = starsOf(G.u, G.l);
+  const prof = P();
+  if (prof && st > prev){ prof.stars[sk(G.u, G.l)] = st; persist(); }
+  const newPrize = st >= 2 && prev < 2;
+  SCREENS.forEach(s => $(s).hidden = s !== 'result'); window.scrollTo(0, 0);
+  setOwl('resOwl', st >= 2 ? 'cheer' : 'happy');
+  $('resTitle').textContent = st === 3 ? 'Magnifique !' : st === 2 ? 'Très bien !' : st === 1 ? 'Bien joué !' : 'Courage !';
+  $('resStars').innerHTML = [0, 1, 2].map(i => `<span class="${i < st ? '' : 'off'}" style="animation-delay:${i * .25}s">⭐</span>`).join('');
+  $('resScore').textContent = c + ' / ' + G.qs.length;
+  $('resMsg').textContent = st === 3 ? 'Presque parfait. Le hibou est fier de toi !' : st === 2 ? 'Encore un petit effort pour avoir 3 étoiles.' : st === 1 ? 'Tu progresses. Rejoue pour gagner plus d\'étoiles !' : 'Ce n\'est pas grave. En t\'entraînant, tu vas réussir !';
+  $('resPrize').innerHTML = newPrize ? `<div class="prize"><b>${L.prize[0]}</b><span>Nouveau trésor !<br>${L.prize[1]}</span></div>` : '';
+  const hasNext = G.l < U.levels.length - 1 && starsOf(G.u, G.l) >= 1;
+  $('nextBtn').hidden = !hasNext;
+  $('nextBtn').textContent = hasNext && !canPlay(G.u, G.l + 1) ? '💎 La suite avec Premium' : 'Niveau suivant ▶';
+  if (st >= 2){ sfx.win(); setTimeout(() => burst($('resScore'), 14), 300); }
+  curUni = G.u;
+}
+
+/* ---------- compétences suivies ---------- */
+const SK = {
+  comptage: ['Compter', '🔢', 'Compter des objets en les touchant un par un : jouets, fruits, marches de l\'escalier.'],
+  addition: ['Additions', '➕', 'S\'aider des « copains de 10 » et avancer sur une bande numérique.'],
+  soustraction: ['Soustractions', '➖', 'Reculer à partir du plus grand nombre, ou chercher ce qui manque pour arriver au plus grand.'],
+  multiplication: ['Multiplications', '✖️', 'Réviser une table à la fois, avec des comptines et des cartes à retourner.'],
+  division: ['Divisions', '➗', 'Faire le lien avec les tables : 24 ÷ 4, c\'est « combien de fois 4 dans 24 ? ».'],
+  manquant: ['Nombre manquant', '❓', 'Remplacer le « ? » par des objets à compter, puis refaire le calcul à l\'envers.'],
+  priorites: ['Priorités de calcul', '🧮', 'Rappeler que la multiplication se calcule avant l\'addition, et les parenthèses en premier.']
+};
+function skillOf(q){
+  const t = q.q;
+  if (q.txt || !/[+−×÷]/.test(t)) return 'comptage';
+  if (/\(/.test(t) || (/\+/.test(t) && /×/.test(t))) return 'priorites';
+  if (/[+−×÷]\s*\?\s*=/.test(t)) return 'manquant';
+  if (/×/.test(t)) return 'multiplication';
+  if (/÷/.test(t)) return 'division';
+  if (/−/.test(t)) return 'soustraction';
+  return 'addition';
+}
+function rec(q, kind){
+  const p = P(); if (!p) return;
+  const s = skillOf(q), lk = sk(G.u, G.l);
+  const a = p.skills[s] = p.skills[s] || {ok: 0, half: 0, ko: 0}; a[kind]++;
+  const b = p.levels[lk] = p.levels[lk] || {played: 0, ok: 0, half: 0, ko: 0}; b[kind]++;
+  p.last = Date.now(); persist();
+}
+function noteLevel(){ const p = P(); if (!p) return; const lk = sk(G.u, G.l), b = p.levels[lk] = p.levels[lk] || {played: 0, ok: 0, half: 0, ko: 0}; b.played++; p.last = Date.now(); }
+const totalsOf = p => { let ok = 0, half = 0, ko = 0; for (const k in p.skills){ ok += p.skills[k].ok; half += p.skills[k].half; ko += p.skills[k].ko; } return {ok, half, ko, all: ok + half + ko}; };
+const starsSum = p => Object.values(p.stars).reduce((a, b) => a + b, 0);
+const unlockedFor = (p, u, l) => l === 0 || (p.stars[sk(u, l - 1)] || 0) >= 1;
+const recUni = age => age <= 5 ? 0 : age <= 7 ? 1 : age <= 10 ? 2 : 3;
+function skillState(s){
+  const n = s.ok + s.half + s.ko, rate = n ? Math.round(s.ok * 100 / n) : 0;
+  if (n < 5) return {key: 'new', label: 'Pas assez de données', color: '#8a84b5', rate, n};
+  if (rate < 70) return {key: 'weak', label: 'À améliorer', color: '#e0364a', rate, n};
+  if (rate < 90) return {key: 'mid', label: 'En progrès', color: '#d17400', rate, n};
+  return {key: 'good', label: 'Solide', color: '#1fae4f', rate, n};
+}
+
+/* ---------- code parental ---------- */
+let parentOK = false, PV = null, ED = null, BK = {pending: null, mode: 'replace', step: 'choose', delAsk: null, bmode: 'classic', pwshow: false}, gateTimer = null, gateBusy = false;
+const GT = {mode: 'enter', buf: '', first: '', next: null, puzzle: null, step: 1, msg: '', shake: false, reset: false};
+const HAS_SUBTLE = !!(window.crypto && crypto.subtle);
+const LOCK_STEPS = [30, 120, 600, 3600];
+const hexOf = u8 => Array.from(u8).map(b => b.toString(16).padStart(2, '0')).join('');
+async function pbkdf(pin, saltHex, it){
+  const salt = Uint8Array.from(saltHex.match(/../g).map(h => parseInt(h, 16)));
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('cm-pin:' + pin), 'PBKDF2', false, ['deriveBits']);
+  return hexOf(new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', salt, iterations: it, hash: 'SHA-256'}, key, 256)));
+}
+async function pinOk(b){
+  const p = db.pin; if (!p) return false;
+  if (p.v === 2) return HAS_SUBTLE && (await pbkdf(b, p.salt, p.it)) === p.hash;
+  return sha256(p.salt + ':' + b) === p.hash;
+}
+async function setPin(b){
+  if (HAS_SUBTLE){ const salt = hexOf(crypto.getRandomValues(new Uint8Array(16))); db.pin = {v: 2, salt, it: 150000, hash: await pbkdf(b, salt, 150000)}; }
+  else { const salt = Math.random().toString(16).slice(2, 14) || 'cm'; db.pin = {v: 1, salt, hash: sha256(salt + ':' + b)}; }
+  db.lock = zeroLock(); persist();
+}
+function weakPin(b){
+  if (/^(\d)\1{3}$/.test(b)) return true;
+  const d = Array.from(b, Number);
+  if (d.every((x, i) => i === 0 || x === d[i - 1] + 1) || d.every((x, i) => i === 0 || x === d[i - 1] - 1)) return true;
+  return ['1212', '2121', '1122', '2580', '0852', '1004', '2000'].includes(b);
+}
+/* blocage après 5 erreurs : 30 s, puis 2 min, 10 min, 1 h. Le compteur est gardé sur l'appareil, il survit à la fermeture. */
+function lockLeft(){
+  const l = db.lock || {}; if (!l.until) return 0;
+  const now = Date.now(); if (l.set && now < l.set) return l.dur || 30;
+  return Math.max(0, Math.ceil((l.until - now) / 1000));
+}
+function registerFail(){
+  const l = db.lock = Object.assign(zeroLock(), db.lock); l.fails++; let dur = 0;
+  if (l.fails >= 5){ dur = LOCK_STEPS[Math.min(l.level, LOCK_STEPS.length - 1)]; l.fails = 0; l.level++; l.set = Date.now(); l.dur = dur; l.until = l.set + dur * 1000; }
+  persist(); return dur;
+}
+const fmtWait = s => s >= 60 ? Math.floor(s / 60) + ' min ' + (s % 60 ? (s % 60) + ' s' : '') : s + ' s';
+function makePuzzle(){ const a = R(23, 48), b = R(12, 19), c = R(100, a * b - 100), d = R(17, 89); return {q: `${a} × ${b} − ${c} + ${d}`, ans: a * b - c + d}; }
+
+/* fermeture automatique de l'espace parent : 5 min d'inactivité, ou retour après 30 s hors de l'appli */
+let lastAct = Date.now(), hiddenAt = 0;
+function lockParent(){
+  if (!parentOK) return; parentOK = false;
+  const vis = SCREENS.find(s => !$(s).hidden);
+  if (['parent', 'edit', 'backup', 'premium'].includes(vis)) go('home');
+}
+['click', 'keydown', 'input', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { lastAct = Date.now(); }, true));
+setInterval(() => { if (parentOK && Date.now() - lastAct > 300000) lockParent(); }, 10000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (parentOK && hiddenAt && Date.now() - hiddenAt > 30000) lockParent(); });
+
+function openGate(next, mode){
+  GT.next = next; GT.buf = ''; GT.first = ''; GT.msg = ''; GT.shake = false; GT.reset = false; GT.step = 1;
+  GT.mode = (mode === 'create' && (!db.pin || parentOK)) ? 'create' : (db.pin ? 'enter' : 'create');
+  go('gate'); renderGate();
+}
+function requireParent(next){ if (parentOK) next(); else openGate(next); }
+function renderGate(){
+  const m = GT.mode, left = lockLeft(), locked = left > 0, forgot = m === 'forgot';
+  const titles = {enter: 'Espace parent', create: db.pin ? 'Nouveau code' : 'Crée ton code parental', confirm: 'Confirme ton code', forgot: 'Code oublié'};
+  const subs = {enter: 'Entre ton code à 4 chiffres.', create: 'Choisis 4 chiffres faciles à retenir pour toi, pas pour ton enfant.', confirm: 'Retape le même code.', forgot: `Pour réinitialiser, résous ces deux calculs d'adulte (calcul ${GT.step} sur 2) :`};
+  const msg = locked ? `Trop d'essais. Réessaie dans ${fmtWait(left)}.` : (GT.msg || subs[m]);
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', forgot ? 'OK' : ''];
+  $('gateBody').innerHTML = `<div class="gate-ic">🔐</div><h2 class="title">${titles[m]}</h2><p class="sub">${msg}</p>` +
+    (forgot ? `<div class="puzzle">${GT.puzzle.q}</div><div class="numbox">${esc(GT.buf) || '&nbsp;'}</div>`
+            : `<div class="dots4 ${GT.shake ? 'shake' : ''}">${[0, 1, 2, 3].map(i => `<span class="${i < GT.buf.length ? 'on' : ''}"></span>`).join('')}</div>`) +
+    `<div class="pad">${keys.map(k => k ? `<button data-k="${k}" ${locked ? 'disabled' : ''} aria-label="${k === '⌫' ? 'Effacer' : k}">${k}</button>` : '<span></span>').join('')}</div>` +
+    `<div class="row2" style="justify-content:center">${m === 'enter' ? '<button class="ghost sm" data-act="forgot">Code oublié ?</button>' : ''}<button class="ghost sm" data-go="home">Annuler</button></div>`;
+  GT.shake = false;
+  clearTimeout(gateTimer); if (locked) gateTimer = setTimeout(() => { if (!$('gate').hidden) renderGate(); }, 1000);
+}
+function gateKey(k){
+  if (lockLeft() > 0 || gateBusy) return;
+  sfx.tap();
+  if (k === '⌫') GT.buf = GT.buf.slice(0, -1);
+  else if (k === 'OK'){ submitPuzzle(); return; }
+  else if (/^\d$/.test(k)){ if (GT.buf.length < (GT.mode === 'forgot' ? 6 : 4)) GT.buf += k; }
+  renderGate();
+  if (GT.mode !== 'forgot' && GT.buf.length === 4) setTimeout(submitPin, 150);
+}
+async function submitPin(){
+  const b = GT.buf; if (b.length !== 4 || gateBusy) return; gateBusy = true; GT.buf = '';
+  try {
+    if (GT.mode === 'enter'){
+      if (await pinOk(b)){
+        if (db.pin.v !== 2 && HAS_SUBTLE) await setPin(b);   /* ancien format : amélioré en silence, le code reste le même */
+        db.lock = zeroLock(); persist(); parentOK = true; lastAct = Date.now(); sfx.good(); const n = GT.next; if (n) n(); return;
+      }
+      const dur = registerFail();
+      GT.msg = dur ? '' : 'Code incorrect. Encore ' + (5 - db.lock.fails) + ' essai' + (5 - db.lock.fails > 1 ? 's' : '') + '.';
+      sfx.bad(); GT.shake = true; renderGate();
+    } else if (GT.mode === 'create'){
+      if (weakPin(b)){ GT.msg = 'Ce code est trop facile à deviner (comme 1111 ou 1234). Choisis-en un autre.'; sfx.bad(); GT.shake = true; renderGate(); return; }
+      GT.first = b; GT.mode = 'confirm'; GT.msg = ''; renderGate();
+    } else if (GT.mode === 'confirm'){
+      if (b === GT.first){ await setPin(b); parentOK = true; lastAct = Date.now(); sfx.good(); const n = GT.next; if (n) n(); }
+      else { GT.mode = 'create'; GT.first = ''; GT.msg = 'Les deux codes sont différents. Recommence.'; sfx.bad(); GT.shake = true; renderGate(); }
+    }
+  } finally { gateBusy = false; }
+}
+function submitPuzzle(){
+  if (GT.buf !== '' && +GT.buf === GT.puzzle.ans){
+    if (GT.step < 2){ GT.step = 2; GT.puzzle = makePuzzle(); GT.buf = ''; GT.msg = ''; sfx.good(); }
+    else { GT.mode = 'create'; GT.reset = true; GT.buf = ''; GT.msg = 'Bravo ! Choisis ton nouveau code.'; sfx.good(); }
+  } else {
+    const dur = registerFail();   /* une mauvaise réponse compte comme un code faux */
+    GT.puzzle = makePuzzle(); GT.step = 1; GT.buf = ''; GT.msg = dur ? '' : 'Ce n\'est pas ça. On recommence avec un autre calcul.'; sfx.bad();
+  }
+  renderGate();
+}
+
+/* ---------- qui joue ? ---------- */
+function renderProfiles(){
+  $('profBody').innerHTML = `<h2 class="title">Qui joue ?</h2><div class="pgrid">` +
+    db.profiles.map(p => `<button class="pp ${p.id === db.current ? 'cur' : ''}" data-pick="${p.id}"><span class="big">${p.avatar}</span><b>${esc(p.name)}</b><span class="m">${p.age} ans · ⭐ ${starsSum(p)}</span></button>`).join('') +
+    (db.profiles.length < MAX_KIDS ? `<button class="pp add" data-act="newkid"><span class="big">➕</span><b>Ajouter</b><span class="m">avec le code parent</span></button>` : '') + `</div>
+    <button class="ghost sm" data-act="parent" style="align-self:center">🔐 Espace parent</button>`;
+}
+function switchTo(id){ if (!db.profiles.some(p => p.id === id)) return; db.current = id; persist(); sfx.good(); go('home'); }
+
+/* ---------- créer / modifier un profil ---------- */
+function startEdit(id){
+  const p = id ? db.profiles.find(x => x.id === id) : null;
+  ED = {id: p ? p.id : null, name: p ? p.name : '', avatar: p ? p.avatar : AVATARS[db.profiles.length % AVATARS.length], age: p ? p.age : 6,
+    first: !db.profiles.length, legacy: !p && !db.profiles.length && !!db.legacy, cd: false, cr: false};
+  go('edit');
+}
+function renderEdit(){
+  const e = ED, legacyStars = e.legacy ? Object.values(db.legacy.stars).reduce((a, b) => a + b, 0) : 0;
+  const title = e.first ? 'Bienvenue !' : e.id ? 'Modifier le profil' : 'Nouvel enfant';
+  $('editBody').innerHTML = `<div class="top">${e.first ? '<span></span>' : '<button class="rbtn" data-act="cancelEdit" aria-label="Retour">←</button>'}<span class="chip">👤 Profil enfant</span></div>
+   <h2 class="title">${title}</h2>
+   ${e.legacy ? `<div class="tip">✨ Nous avons retrouvé une progression enregistrée sur cet appareil (${legacyStars} ⭐). Pour quel enfant est-elle ? Elle sera rattachée à ce profil : rien n'est perdu.</div>` : ''}
+   ${e.first && !e.legacy ? '<p class="sub">Crée le premier profil de ton enfant. Un prénom ou un surnom suffit, pas besoin de nom de famille.</p>' : ''}
+   <div class="panel">
+     <label for="edName"><b>Prénom ou surnom</b></label>
+     <input class="inp" id="edName" maxlength="12" autocomplete="off" value="${esc(e.name)}" placeholder="Par exemple : Léa">
+     <b>Avatar</b>
+     <div class="avs">${AVATARS.map(a => `<button data-av="${a}" class="${a === e.avatar ? 'sel' : ''}" aria-label="Avatar ${a}">${a}</button>`).join('')}</div>
+     <b>Âge</b>
+     <div class="ages">${[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => `<button data-age="${n}" class="${n === e.age ? 'sel' : ''}">${n}</button>`).join('')}</div>
+     <p class="hint" id="edHint"></p>
+     <p class="err" id="edErr" role="alert"></p>
+     <button class="btn2" data-act="saveP" style="font-size:1.15rem;padding:14px">✅ Enregistrer</button>
+     <p class="hint">🔒 Ces informations restent uniquement sur cet appareil.</p>
+   </div>
+   ${e.id ? `<div class="panel">
+     ${e.cr ? '<p><b>Remettre toute la progression de cet enfant à zéro ?</b> Cette action est définitive.</p><div class="row2"><button class="btn2 red" data-act="reset2">Oui, remettre à zéro</button><button class="btn2 alt" data-act="noconfirm">Non</button></div>'
+            : '<button class="btn2 alt" data-act="reset1">↺ Remettre la progression à zéro</button>'}
+     ${e.cd ? '<p><b>Supprimer ce profil et toute sa progression ?</b> Cette action est définitive.</p><div class="row2"><button class="btn2 red" data-act="del2">Oui, supprimer</button><button class="btn2 alt" data-act="noconfirm">Non</button></div>'
+            : '<button class="btn2 alt" data-act="del1">🗑️ Supprimer ce profil</button>'}
+   </div>` : ''}`;
+  hintAge();
+}
+function hintAge(){ const h = $('edHint'); if (h) h.textContent = 'Univers conseillé : ' + UNIS[recUni(ED.age)].emoji + ' ' + UNIS[recUni(ED.age)].name + ' (tous les univers restent ouverts).'; }
+function saveProfile(){
+  const name = $('edName').value.replace(/\s+/g, ' ').trim().slice(0, 12);
+  if (!name){ $('edErr').textContent = 'Écris un prénom ou un surnom.'; $('edName').focus(); return; }
+  let p;
+  if (ED.id){ p = db.profiles.find(x => x.id === ED.id); p.name = name; p.avatar = ED.avatar; p.age = ED.age; }
+  else {
+    if (db.profiles.length >= MAX_KIDS) return;
+    p = {id: newId(), name, avatar: ED.avatar, age: ED.age, stars: {}, skills: {}, levels: {}, created: Date.now(), last: 0};
+    if (ED.legacy && db.legacy){ p.stars = cleanStars(db.legacy.stars); db.legacy = null; }
+    db.profiles.push(p); if (!db.current) db.current = p.id;
+  }
+  persist(); sfx.good(); PV = p.id;
+  if (ED.first) go('home'); else go('parent');
+}
+
+/* ---------- tableau de bord parent ---------- */
+function renderParent(){
+  if (!db.profiles.some(p => p.id === PV)) PV = db.current || (db.profiles[0] && db.profiles[0].id);
+  const p = db.profiles.find(x => x.id === PV); if (!p){ startEdit(null); return; }
+  const T = totalsOf(p), done = Object.keys(p.stars).length, stars = starsSum(p), rate = T.all ? Math.round(T.ok * 100 / T.all) : 0;
+  const rank = RANKS.filter(r => stars >= r[0]).pop()[1];
+  const last = p.last ? new Date(p.last).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : '—';
+  const skills = SKILL_IDS.filter(k => p.skills[k]).map(k => ({k, s: p.skills[k], st: skillState(p.skills[k])})).sort((a, b) => a.st.rate - b.st.rate);
+  const weak = skills.filter(x => x.st.key === 'weak');
+  $('parentBody').innerHTML = `
+   <div class="top"><button class="rbtn" data-act="leaveParent" aria-label="Quitter l'espace parent">←</button><span class="chip">🔐 Espace parent</span></div>
+   <h2 class="title">Suivi des progrès</h2>
+   <div class="kids">${db.profiles.map(k => `<button class="kid ${k.id === PV ? 'on' : ''}" data-view="${k.id}"><span class="av">${k.avatar}</span>${esc(k.name)}</button>`).join('')}
+     ${db.profiles.length < MAX_KIDS ? '<button class="kid" data-act="newkid"><span class="av">➕</span>Ajouter</button>' : ''}</div>
+   <div class="panel">
+     <div class="hero"><span class="bigav">${p.avatar}</span><div><h3>${esc(p.name)}</h3><span class="m">${p.age} ans · ${rank}</span></div></div>
+     <div class="row2"><button class="btn2" data-act="playas">▶ Jouer en tant que ${esc(p.name)}</button><button class="btn2 alt" data-act="editp">✏️ Modifier</button></div>
+   </div>
+   <div class="panel" style="border:3px solid #7c4de0"><h3>💾 MES SAUVEGARDES</h3>
+     <p class="m">Exporte un fichier pour ne rien perdre si tu changes de téléphone, ou restaure une sauvegarde.</p>
+     <button class="btn2" data-act="mybackups">💾 Ouvrir MES SAUVEGARDES</button>
+     <p class="hint">${(() => { const c = listCopies()[0]; return c ? 'Dernière copie automatique (sur ce téléphone) : ' + fmtDate(c.t) + '.' : 'Aucune copie automatique pour le moment.'; })()}</p></div>
+   ${pwaPanelHtml()}
+   <div class="tiles">
+     <div class="tl"><b>⭐ ${stars}<small> / 36</small></b><span>Étoiles gagnées</span></div>
+     <div class="tl"><b>🏁 ${done}<small> / 12</small></b><span>Niveaux terminés</span></div>
+     <div class="tl good"><b>${T.ok + T.half}</b><span>Bonnes réponses<br>dont ${T.ok} du premier coup</span></div>
+     <div class="tl bad"><b>${T.ko}</b><span>Réponses ratées<br>(2 essais sans trouver)</span></div>
+     <div class="tl"><b>${T.all ? rate + ' %' : '—'}</b><span>Réussite au premier essai</span></div>
+     <div class="tl"><b>${last}</b><span>Dernière partie</span></div>
+   </div>
+   <div class="panel"><h3>🎯 Compétences</h3>
+     ${skills.length ? skills.map(x => `<div class="sk"><div class="hd"><span>${SK[x.k][1]} <b>${SK[x.k][0]}</b></span><span class="pill" style="background:${x.st.color}">${x.st.label}</span></div>
+        <div class="bar"><i style="width:${Math.max(4, x.st.rate)}%;background:${x.st.color}"></i></div>
+        <small class="m">${x.st.rate} % du premier coup · ${x.st.n} question${x.st.n > 1 ? 's' : ''}</small></div>`).join('')
+       : `<p class="m">Pas encore de données. Fais jouer ${esc(p.name)} pour voir apparaître ses points forts et ses points à travailler.</p>`}
+     ${weak.length ? `<div class="tip"><b>À travailler en priorité :</b><br>${weak.map(x => `${SK[x.k][1]} <b>${SK[x.k][0]}</b> : ${SK[x.k][2]}`).join('<br>')}</div>` : (skills.length ? '<div class="tip good">👏 Aucune compétence en difficulté pour le moment.</div>' : '')}
+   </div>
+   <h3 class="sect">Progression par univers</h3>
+   ${UNIS.map((U, u) => `<div class="panel"><h3>${U.emoji} ${U.name} <small class="m">${U.age} · ⭐ ${U.levels.reduce((t, _, l) => t + (p.stars[sk(u, l)] || 0), 0)} / 9</small></h3>` +
+     U.levels.map((L, l) => { const k = sk(u, l), s = p.stars[k] || 0, st = p.levels[k] || {played: 0, ok: 0, half: 0, ko: 0};
+       const state = s >= 1 ? ['Terminé', '#1fae4f'] : unlockedFor(p, u, l) && !FREE_UNIS.includes(u) && !isPrem() ? ['💎 Premium', '#7c4de0'] : unlockedFor(p, u, l) ? ['À faire', '#d17400'] : ['Verrouillé', '#8a84b5'];
+       return `<div class="lv"><span class="num" style="background:${U.c2};width:44px;height:44px;font-size:1.3rem">${l + 1}</span>
+         <span style="flex:1;min-width:0"><b>${L.name}</b><small>${st.played} partie${st.played > 1 ? 's' : ''} · ✅ ${st.ok + st.half} · ❌ ${st.ko}</small></span>
+         <span class="rt"><span class="pill" style="background:${state[1]}">${state[0]}</span><span class="st">${starStr(s)}</span></span></div>`; }).join('') + '</div>').join('')}
+   <div class="panel"><h3>⚙️ Réglages</h3><div class="row2">
+     <button class="btn2 alt" data-act="pinchange">🔑 Changer le code</button>
+     <button class="btn2 alt" data-act="backup">💾 Sauvegarde et restauration</button>
+     <button class="btn2 ${isPrem() ? 'alt' : ''}" data-act="premium">💎 ${isPrem() ? 'Premium activé' : 'Passer à Premium'}</button></div>
+     <p class="hint">🔒 Toutes les données restent sur cet appareil. Rien n'est envoyé en ligne.</p></div>`;
+}
+
+/* ---------- sauvegarde et restauration par copie de texte ---------- */
+const bytesToB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); };
+const b64ToBytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+const bErr = (msg, code) => Object.assign(new Error(msg), {code});
+async function aesKey(pass, salt, usage){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, [usage]);
+}
+/* Contenu : profils (prénom, avatar, âge, étoiles, niveaux, statistiques), profil actif, licence Premium signée. JAMAIS le code parental. */
+const backupData = () => ({app: 'calcul-magique', v: 3, saved: new Date().toISOString().slice(0, 10), current: db.current, license: db.license, profiles: db.profiles});
+async function makeBackup(pass){
+  const bytes = new TextEncoder().encode(JSON.stringify(backupData()));
+  if (!pass){ const b64 = bytesToB64(bytes); return 'CALCULMAGIQUE-1.' + sha256(b64).slice(0, 8) + '.' + b64; }
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await aesKey(pass, salt, 'encrypt'), bytes));
+  const all = new Uint8Array(28 + ct.length); all.set(salt, 0); all.set(iv, 16); all.set(ct, 28);
+  const b64 = bytesToB64(all); return 'CALCULMAGIQUE-P1.' + sha256(b64).slice(0, 8) + '.' + b64;
+}
+const canonJson = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
+async function parseBackup(text, pass){
+  const t0 = String(text), i0 = t0.indexOf('CALCULMAGIQUE-'), t = (i0 > 0 ? t0.slice(i0) : t0).replace(/\s+/g, '');
+  if (t.length > 3000000) throw bErr('Ce texte est beaucoup trop long pour être une sauvegarde.');
+  const m = t.match(/^CALCULMAGIQUE-(P?1)\.([0-9a-f]{8})\.([A-Za-z0-9+/]+={0,2})$/);
+  if (!m) throw bErr('Ce texte n\'est pas un code de sauvegarde CALCUL MAGIQUE. Copie le code en entier, depuis « CALCULMAGIQUE ».');
+  if (sha256(m[3]).slice(0, 8) !== m[2]) throw bErr('Le code semble incomplet ou modifié. Copie-le en entier, sans rien changer.');
+  let bytes; try { bytes = b64ToBytes(m[3]); } catch (e) { throw bErr('Le code est illisible.'); }
+  const encrypted = m[1] === 'P1';
+  if (encrypted){
+    if (!HAS_SUBTLE) throw bErr('Ce code est protégé, mais cet appareil ne permet pas de le déverrouiller ici.');
+    if (!pass) throw bErr('Ce code est protégé par un mot de passe.', 'needpass');
+    if (bytes.length < 45) throw bErr('Le code semble incomplet.');
+    try { bytes = new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: bytes.slice(16, 28)}, await aesKey(pass, bytes.slice(0, 16), 'decrypt'), bytes.slice(28))); }
+    catch (e) { throw bErr('Mot de passe incorrect, ou code modifié. Rien n\'a été changé.', 'badpass'); }
+  }
+  let data; try { data = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes)); } catch (e) { throw bErr('Le code est illisible.'); }
+  if (!data || data.app !== 'calcul-magique' || !Array.isArray(data.profiles)) throw bErr('Ce code ne ressemble pas à une sauvegarde de CALCUL MAGIQUE.');
+  if (data.profiles.length > 40) throw bErr('Ce code contient trop de profils.');
+  const fixed = fixDb({profiles: data.profiles, current: data.current});   /* le « premium » éventuel d'un code est volontairement ignoré */
+  if (!fixed.profiles.length) throw bErr('Ce code ne contient aucun profil.');
+  const rawP = data.profiles.filter(p => p && typeof p === 'object');
+  const rejected = data.profiles.length - fixed.profiles.length;
+  const sig = p => canonJson({stars: p.stars || {}, skills: p.skills || {}, levels: p.levels || {}, age: p.age, avatar: p.avatar});
+  const changed = rawP.length !== fixed.profiles.length || fixed.profiles.some((f, i) => sig(f) !== sig(rawP[i]));
+  const lic = data.license ? cleanLicense(data.license) : null, licOK = lic ? await verifyLicense(lic.token) : null;
+  return {fixed, license: licOK ? lic : null, licenseIgnored: !!(data.license && !licOK), info: {encrypted, saved: String(data.saved || '').slice(0, 10), rejected, changed}};
+}
+
+function renderPremium(){
+  const perks = `<ul class="perks"><li>🏰 <span><b>Château des Étoiles</b> : additions et soustractions jusqu'à 50</span></li><li>🌊 <span><b>Océan des Perles</b> : jusqu'à 100 et tables de multiplication</span></li><li>🪐 <span><b>Galaxie Magique</b> : grands nombres, divisions, priorités</span></li><li>🏆 <span>9 trésors magiques de plus à trouver</span></li></ul>`;
+  const note = '<p class="hint">ℹ️ Système provisoire : il protège contre les erreurs et les copies simples, pas contre une personne très motivée. L\'achat sécurisé arrivera plus tard.</p>';
+  let body;
+  if (isPrem()) body = `<div class="panel"><h3>✅ Premium activé</h3><p class="m">Tous les univers sont ouverts pour tous les enfants de cet appareil. Merci !</p>
+      <p class="hint">${licenseOK && licInfo ? 'Licence n° ' + esc(licInfo.id) : 'Activé avant la mise à jour de sécurité, sur cet appareil seulement. Il ne suit pas une sauvegarde.'}</p>${parentOK ? note : ''}</div>`;
+  else if (parentOK) body = `<div class="panel"><h3>🔑 Activer Premium avec une licence</h3><p class="m">Colle ici la licence reçue : une longue suite de caractères qui commence par <b>CMP1.</b></p>
+      <textarea class="inp ta" id="premCode" autocomplete="off" placeholder="CMP1.…" aria-label="Licence Premium"></textarea>
+      <p class="err" id="premMsg" role="alert"></p><button class="btn2" data-act="unlock">💎 Activer Premium</button>
+      <p class="hint">🔒 La licence est vérifiée sur l'appareil. Aucune donnée n'est envoyée.</p>${note}</div>`;
+  else body = `<div class="panel"><h3>Débloque toute la magie !</h3>${perks}
+      <p class="m">Le Premium s'active par un adulte, avec une licence. Les niveaux déjà gagnés restent toujours disponibles.</p>
+      <button class="btn2" data-act="unlockreq">🔐 Je suis un parent</button></div>`;
+  $('premBody').innerHTML = `<div class="top"><button class="rbtn" data-go="${parentOK ? 'parent' : 'levels'}" aria-label="Retour">←</button><span class="chip">💎 Premium</span></div>
+    <h2 class="title">${isPrem() ? 'Merci !' : 'CALCUL MAGIQUE Premium'}</h2>${isPrem() ? perks : ''}${body}`;
+}
+
+const WHY = {'auto': 'Copie automatique', 'avant-restauration': 'Avant une restauration', 'avant-ajout': 'Avant un ajout de profils', 'avant-remise-a-zero': 'Avant une remise à zéro', 'avant-suppression': 'Avant une suppression', 'ancienne-copie': 'Ancienne copie (version précédente)'};
+const profLine = p => `<li>${p.avatar} <b>${esc(p.name)}</b> · ${p.age} ans · ⭐ ${starsSum(p)}</li>`;
+function renderBackup(){
+  $('backupBody').innerHTML = `<div class="top"><button class="rbtn" data-go="parent" aria-label="Retour">←</button><span class="chip">💾 MES SAUVEGARDES</span></div>
+   <h2 class="title">MES SAUVEGARDES</h2>
+   <div class="panel"><h3>🛟 Où sont mes données ?</h3>
+     <p class="m">Les profils, étoiles et statistiques sont enregistrés <b>dans ce téléphone seulement</b>, dans la mémoire de l'appli. Rien n'est envoyé en ligne. L'appli y garde aussi des copies de sécurité automatiques.</p>
+     <div class="tip bad"><b>Limite importante :</b> ces copies sont au <b>même endroit</b> que les données. Elles ne protègent <b>pas</b> si tu perds ou changes de téléphone, si tu effaces les données de l'appli ou du navigateur, ou en navigation privée : tout peut disparaître en même temps.<br><b>Pour être protégé :</b> exporte un fichier ci-dessous et garde-le <b>ailleurs</b> (e-mail à toi-même, cloud, ordinateur).</div></div>
+   <div class="panel"><h3>Ce qui est sauvegardé</h3>
+     <ul class="perks"><li>✅ <span>Prénoms ou surnoms, avatars et âges des enfants</span></li><li>✅ <span>Étoiles, niveaux terminés, trésors, bonnes et mauvaises réponses</span></li><li>✅ <span>La licence Premium, si tu en as une</span></li><li>🚫 <span><b>Jamais</b> le code parental ni le réglage du son</span></li></ul></div>
+   <div class="panel"><h3>Classique ou protégée ?</h3>
+     <b>📄 Classique</b><ul class="perks"><li>✅ <span>Rien à retenir, restauration facile</span></li><li>⚠️ <span>Lisible par quiconque a le fichier (prénoms, âges) : garde-le pour toi</span></li></ul>
+     <b>🔒 Protégée par mot de passe</b><ul class="perks"><li>✅ <span>Illisible sans le mot de passe</span></li><li>⚠️ <span>Mot de passe perdu = sauvegarde <b>impossible à rouvrir</b>, pour tout le monde</span></li><li>⚠️ <span>Un mot de passe court peut être deviné : choisis-en un long</span></li></ul></div>
+   <div class="panel"><h3>1. Exporter ma sauvegarde</h3><div id="bkMakeBox"></div></div>
+   <div class="panel"><h3>2. Restaurer une sauvegarde</h3>
+     <p class="m">Choisis un fichier de sauvegarde, ou colle un code, par exemple sur un nouveau téléphone. Le contenu est vérifié, et <b>rien ne change</b> tant que tu n'as pas confirmé.</p>
+     <button class="btn2 alt" data-act="bkPick">📂 Choisir un fichier</button>
+     <input type="file" id="bkFile" hidden aria-label="Fichier de sauvegarde">
+     <textarea class="inp ta" id="bkIn" placeholder="…ou colle ton code ici (CALCULMAGIQUE-…)" aria-label="Code à restaurer"></textarea>
+     <button class="btn2" data-act="bkCheck">🔍 Vérifier</button>
+     <div id="bkSum" role="status"></div></div>
+   <div class="panel"><h3>3. Copies de sécurité automatiques</h3>
+     <p class="m">Avant toute restauration, remise à zéro ou suppression, l'appli garde une copie de l'état actuel <b>sur ce téléphone</b>. Elles ne sont jamais supprimées automatiquement : seul un parent peut le faire. Rappel : elles ne remplacent pas un fichier gardé ailleurs.</p>
+     <div id="cpList"></div></div>`;
+  renderMakeBox(); renderCopies(); if (BK.pending) renderRestoreView();
+}
+function renderMakeBox(){
+  const pass = BK.bmode === 'pass';
+  $('bkMakeBox').innerHTML = `<div class="row2"><button class="btn2 ${pass ? 'alt' : ''}" data-act="bmode" data-m="classic">Classique</button><button class="btn2 ${pass ? '' : 'alt'}" data-act="bmode" data-m="pass">🔒 Protégée</button></div>` +
+    (pass ? `<p class="m">Le code est chiffré : sans le mot de passe, personne ne peut lire les prénoms ni les âges.</p>
+      <div class="tip bad"><b>Attention :</b> si tu oublies ce mot de passe, la sauvegarde est <b>impossible à rouvrir</b>, pour toi comme pour tout le monde, moi compris. Il n'existe aucun moyen de le retrouver. Note-le dans un endroit sûr. Tes profils restent sur ce téléphone tant que tu ne les remplaces pas.</div>
+      <input class="inp" type="password" id="bkPw1" autocomplete="new-password" placeholder="Mot de passe (8 caractères minimum)" aria-label="Mot de passe">
+      <input class="inp" type="password" id="bkPw2" autocomplete="new-password" placeholder="Retape le mot de passe" aria-label="Confirmation du mot de passe">
+      <div class="row2"><button class="btn2 alt" data-act="pwshow">👁️ Afficher / masquer</button><button class="btn2 alt" data-act="ack" id="bkAck">☐ J'ai compris : mot de passe oublié = sauvegarde perdue</button></div>
+      <p class="hint">Choisis un mot de passe long : un mot de passe court peut être deviné par quelqu'un qui possède le code.</p>`
+    : `<p class="m">Le code est un simple texte à copier dans une note ou un message à toi-même.</p>
+      <div class="tip">⚠️ Quiconque lit ce code peut voir les prénoms et les âges des enfants. Garde-le pour toi, ou choisis la sauvegarde protégée.</div>`) +
+    `<button class="btn2" data-act="bkMake">Créer ma sauvegarde</button>
+     <p class="err" id="bkErr" role="alert"></p>
+     <div id="bkOutBox" hidden><textarea class="inp ta" id="bkOut" readonly aria-label="Code de sauvegarde"></textarea>
+       <div class="row2" style="margin-top:8px"><button class="btn2" data-act="bkSave">💾 Enregistrer le fichier</button><button class="btn2 alt" data-act="bkCopy">📋 Copier le code</button></div><p class="hint" id="bkMsg" role="status"></p></div>`;
+}
+function renderCopies(){
+  const cs = listCopies(), box = $('cpList'); if (!box) return;
+  const stars = d => d.profiles.reduce((s, p) => s + Object.values(cleanStars(p.stars)).reduce((a, b) => a + b, 0), 0);
+  box.innerHTML = cs.length ? cs.slice(0, 15).map(c => { const n = c.data.profiles.length;
+    return `<div class="lv"><span style="flex:1;min-width:0"><b>${WHY[c.why] || 'Copie'}</b><small>${fmtDate(c.t)} · ${n} profil${n > 1 ? 's' : ''} · ⭐ ${stars(c.data)}</small></span>` +
+      (BK.delAsk === c.key ? `<span class="rt"><button class="btn2 red" data-act="copyDel2" data-key="${esc(c.key)}">Supprimer</button><button class="btn2 alt" data-act="copyNo">Non</button></span>`
+        : `<span class="rt"><button class="btn2" data-act="copyUse" data-key="${esc(c.key)}">Récupérer</button><button class="btn2 alt" data-act="copyDel1" data-key="${esc(c.key)}" aria-label="Supprimer cette copie">🗑️</button></span>`) + '</div>'; }).join('')
+    + (cs.length > 15 ? `<p class="hint">Et ${cs.length - 15} copies plus anciennes, gardées sur l'appareil.</p>` : '')
+    : '<p class="m">Aucune copie pour le moment.</p>';
+}
+function renderRestoreView(){
+  const box = $('bkSum'), B = BK.pending; if (!box) return; if (!B){ box.innerHTML = ''; return; }
+  const cur = db.profiles, inc = B.fixed.profiles, same = inc.filter(p => cur.some(x => x.id === p.id)), fresh = inc.filter(p => !cur.some(x => x.id === p.id));
+  const room = MAX_KIDS - cur.length, canAdd = fresh.length > 0 && fresh.length <= room;
+  const warn = (B.info.rejected > 0 ? `<p>⚠️ ${B.info.rejected} profil${B.info.rejected > 1 ? 's' : ''} du code ${B.info.rejected > 1 ? 'n\'ont' : 'n\'a'} pas pu être lu${B.info.rejected > 1 ? 's' : ''} et ${B.info.rejected > 1 ? 'seront ignorés' : 'sera ignoré'}.</p>` : '') +
+    (B.info.changed ? '<p>⚠️ Certaines valeurs invalides du code ont été corrigées.</p>' : '') + (B.licenseIgnored ? '<p>⚠️ La licence Premium du code n\'est pas valide : elle sera ignorée.</p>' : '');
+  const head = `<div class="tip good">✅ Code valide${B.src ? ' · ' + esc(B.src) : (B.info.encrypted ? ' · protégé par mot de passe' : ' · classique')}${B.info.saved ? ' · créé le ' + esc(B.info.saved) : ''}${B.license ? '<br>💎 Contient une licence Premium valide.' : ''}</div>${warn ? '<div class="tip">' + warn + '</div>' : ''}`;
+  if (BK.step === 'confirm'){
+    const rep = BK.mode === 'replace';
+    box.innerHTML = head + `<div class="tip bad"><b>${rep ? 'Tu vas REMPLACER' : 'Tu vas AJOUTER'}</b><br>` + (rep
+      ? `Les ${cur.length} profil${cur.length > 1 ? 's' : ''} de cet appareil (${cur.map(p => esc(p.name)).join(', ')}) seront remplacés par les ${inc.length} profil${inc.length > 1 ? 's' : ''} du code (${inc.map(p => esc(p.name)).join(', ')}).`
+      : `${fresh.length} profil${fresh.length > 1 ? 's' : ''} (${fresh.map(p => esc(p.name)).join(', ')}) ${fresh.length > 1 ? 'seront ajoutés' : 'sera ajouté'} à ceux de cet appareil.${same.length ? ' ' + same.length + ' déjà présent' + (same.length > 1 ? 's' : '') + ' (' + same.map(p => esc(p.name)).join(', ') + ') ' + (same.length > 1 ? 'seront ignorés' : 'sera ignoré') + '.' : ''}`) +
+      `<br>Une <b>copie de sécurité</b> de l'état actuel est créée d'abord. Tu pourras la récupérer plus bas, dans « Copies de sécurité ». Le code parental ne change pas.</div>
+      <div class="row2"><button class="btn2 red" data-act="bkApply">${rep ? 'Oui, remplacer' : 'Oui, ajouter'}</button><button class="btn2 alt" data-act="bkCancel">Annuler</button></div>`;
+    return;
+  }
+  box.innerHTML = head + `<div class="panel" style="box-shadow:none;background:#f3efff"><b>Sur cet appareil (${cur.length})</b><ul class="perks">${cur.map(profLine).join('') || '<li>Aucun profil</li>'}</ul>
+      <b>Dans le code (${inc.length})</b><ul class="perks">${inc.map(profLine).join('')}</ul></div>
+    <b>Que veux-tu faire ?</b><div class="row2">
+      <button class="btn2 ${BK.mode === 'replace' ? '' : 'alt'}" data-act="bkMode" data-m="replace">♻️ Remplacer</button>
+      <button class="btn2 ${BK.mode === 'add' ? '' : 'alt'}" data-act="bkMode" data-m="add">➕ Ajouter</button></div>
+    <p class="hint">${BK.mode === 'replace' ? 'Remplacer : les profils de cet appareil sont remplacés par ceux du code.' : (canAdd ? 'Ajouter : les profils du code qui n\'existent pas encore sont ajoutés, les autres sont ignorés.' : (fresh.length === 0 ? '⚠️ Tous les profils du code sont déjà sur cet appareil : il n\'y a rien à ajouter.' : '⚠️ Il n\'y a pas assez de place (maximum ' + MAX_KIDS + ' enfants). Choisis « Remplacer » ou supprime un profil.'))}</p>
+    <div class="row2"><button class="btn2 red" data-act="bkContinue" ${BK.mode === 'add' && !canAdd ? 'disabled' : ''}>Continuer</button><button class="btn2 alt" data-act="bkCancel">Annuler</button></div>`;
+}
+async function applyRestore(){
+  const B = BK.pending, box = $('bkSum'); if (!B) return;
+  const copyKey = makeCopy(BK.mode === 'replace' ? 'avant-restauration' : 'avant-ajout');
+  if (!copyKey){ box.innerHTML = '<div class="tip bad">⚠️ La copie de sécurité n\'a pas pu être créée (mémoire pleine ?). Par prudence, rien n\'a été changé.</div>'; return; }
+  const snap = JSON.stringify(db);
+  if (BK.mode === 'replace'){ db.profiles = B.fixed.profiles; db.current = B.fixed.current; }
+  else { db.profiles = db.profiles.concat(B.fixed.profiles.filter(p => !db.profiles.some(x => x.id === p.id))); }
+  if (!db.profiles.some(p => p.id === db.current)) db.current = db.profiles[0] ? db.profiles[0].id : null;
+  db.legacy = null;
+  if (B.license && !db.license) db.license = B.license;
+  if (!persist()){
+    Object.keys(db).forEach(k => delete db[k]); Object.assign(db, JSON.parse(snap));
+    box.innerHTML = '<div class="tip bad">⚠️ L\'enregistrement a échoué : rien n\'a été changé. Ta copie de sécurité est toujours disponible plus bas.</div>'; return;
+  }
+  await refreshLicense();
+  PV = db.current; BK.pending = null; BK.step = 'choose';
+  box.innerHTML = `<div class="tip good">🎉 Restauration terminée : ${db.profiles.length} profil${db.profiles.length > 1 ? 's' : ''} sur cet appareil.<br>Une copie de sécurité de l'état d'avant a été gardée : tu peux la récupérer plus bas.</div><button class="btn2" data-go="parent">Voir le suivi</button>`;
+  renderCopies(); sfx.win();
+}
+async function copyText(t, ta){
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  try { ta.focus(); ta.select(); ta.setSelectionRange(0, t.length); return document.execCommand('copy'); } catch (e) { return false; }
+}
+
+/* ---------- actions de l'espace parent ---------- */
+function openParent(){ requireParent(() => { PV = db.current; go('parent'); }); }
+function newKid(){ requireParent(() => { if (db.profiles.length >= MAX_KIDS) return; startEdit(null); }); }
+/* actions réservées au parent : même si un bouton apparaissait par erreur, rien ne se passe sans le code */
+const PARENT_ACTS = new Set(['pwainstall', 'pwaupdate', 'mybackups', 'bkPick', 'bkSave', 'leaveParent', 'playas', 'editp', 'pinchange', 'backup', 'unlock', 'saveP', 'cancelEdit', 'noconfirm', 'del1', 'reset1', 'reset2', 'del2', 'bmode', 'pwshow', 'ack', 'bkMake', 'bkCopy', 'bkCheck', 'bkMode', 'bkContinue', 'bkCancel', 'bkApply', 'copyUse', 'copyDel1', 'copyDel2', 'copyNo']);
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.k !== undefined){ gateKey(d.k); return; }
+  if (d.view){ if (!parentOK) return; sfx.tap(); PV = d.view; renderParent(); return; }
+  if (d.pick){ switchTo(d.pick); return; }
+  if (d.av !== undefined){ if (!ED) return; sfx.tap(); ED.avatar = d.av; document.querySelectorAll('[data-av]').forEach(b => b.classList.toggle('sel', b.dataset.av === d.av)); return; }
+  if (d.age !== undefined){ if (!ED) return; sfx.tap(); ED.age = +d.age; document.querySelectorAll('[data-age]').forEach(b => b.classList.toggle('sel', b.dataset.age === d.age)); hintAge(); return; }
+  const a = d.act; if (!a) return; sfx.tap();
+  if (PARENT_ACTS.has(a) && !parentOK && !(a === 'saveP' && ED && ED.first)){ go('home'); return; }
+  if (a === 'parent') openParent();
+  else if (a === 'newkid') newKid();
+  else if (a === 'leaveParent') go('home');
+  else if (a === 'forgot'){ GT.mode = 'forgot'; GT.step = 1; GT.puzzle = makePuzzle(); GT.buf = ''; GT.msg = ''; renderGate(); }
+  else if (a === 'playas'){ switchTo(PV); }
+  else if (a === 'editp') startEdit(PV);
+  else if (a === 'pinchange') openGate(() => go('parent'), 'create');
+  else if (a === 'backup' || a === 'mybackups') go('backup');
+  else if (a === 'pwainstall') pwaInstall();
+  else if (a === 'pwaupdate') pwaApplyUpdate();
+  else if (a === 'premium') go('premium');
+  else if (a === 'unlockreq') openGate(() => go('premium'));
+  else if (a === 'unlock'){
+    const lic = cleanLicense({token: $('premCode').value.replace(/\s+/g, '')}), r = lic && await verifyLicense(lic.token);
+    if (r){ db.license = lic; licenseOK = true; licInfo = r; persist(); sfx.win(); renderPremium(); }
+    else { $('premMsg').textContent = 'Cette licence n\'est pas valide. Copie-la en entier, sans rien changer.'; sfx.bad(); }
+  }
+  else if (a === 'saveP') saveProfile();
+  else if (a === 'cancelEdit') go('parent');
+  else if (a === 'noconfirm'){ ED.name = $('edName').value; ED.cd = ED.cr = false; renderEdit(); }
+  else if (a === 'del1'){ ED.name = $('edName').value; ED.cd = true; ED.cr = false; renderEdit(); }
+  else if (a === 'reset1'){ ED.name = $('edName').value; ED.cr = true; ED.cd = false; renderEdit(); }
+  else if (a === 'reset2'){
+    const p = db.profiles.find(x => x.id === ED.id);
+    if (p){
+      if (!makeCopy('avant-remise-a-zero')){ $('edErr').textContent = 'La copie de sécurité n\'a pas pu être créée. Par prudence, rien n\'a été effacé.'; return; }
+      p.stars = {}; p.skills = {}; p.levels = {}; p.last = 0; persist();
+    }
+    go('parent');
+  }
+  else if (a === 'del2'){
+    if (!makeCopy('avant-suppression')){ $('edErr').textContent = 'La copie de sécurité n\'a pas pu être créée. Par prudence, rien n\'a été supprimé.'; return; }
+    db.profiles = db.profiles.filter(x => x.id !== ED.id);
+    if (db.current === ED.id) db.current = db.profiles[0] ? db.profiles[0].id : null;
+    PV = db.current; persist();
+    if (!db.profiles.length){ parentOK = false; startEdit(null); } else go('parent');
+  }
+  else if (a === 'bmode'){ BK.bmode = d.m === 'pass' ? 'pass' : 'classic'; BK.ack = false; renderMakeBox(); }
+  else if (a === 'pwshow'){ BK.pwshow = !BK.pwshow; ['bkPw1', 'bkPw2'].forEach(i => { if ($(i)) $(i).type = BK.pwshow ? 'text' : 'password'; }); }
+  else if (a === 'ack'){ BK.ack = !BK.ack; $('bkAck').textContent = (BK.ack ? '☑' : '☐') + ' J\'ai compris : mot de passe oublié = sauvegarde perdue'; }
+  else if (a === 'bkMake'){
+    const err = $('bkErr'); err.textContent = ''; let pass = '';
+    if (BK.bmode === 'pass'){
+      const p1 = $('bkPw1').value, p2 = $('bkPw2').value;
+      if (!HAS_SUBTLE){ err.textContent = 'La protection par mot de passe n\'est pas disponible sur cet appareil.'; return; }
+      if (p1.length < 8){ err.textContent = 'Le mot de passe doit faire au moins 8 caractères.'; return; }
+      if (p1 !== p2){ err.textContent = 'Les deux mots de passe sont différents.'; return; }
+      if (!BK.ack){ err.textContent = 'Touche d\'abord « J\'ai compris » : un mot de passe oublié ne peut pas être retrouvé.'; return; }
+      pass = p1;
+    }
+    try {
+      const code = await makeBackup(pass);
+      await parseBackup(code, pass);   /* contrôle : le code qu'on vient de créer doit se relire correctement */
+      $('bkOut').value = code; $('bkOutBox').hidden = false;
+      $('bkMsg').textContent = pass ? 'Code protégé créé et vérifié. Touche « Enregistrer le fichier » ou « Copier le code ». N\'oublie pas ton mot de passe !' : 'Code créé et vérifié. Touche « Enregistrer le fichier » ou « Copier le code ».'; BK.lastMode = pass ? 'pass' : 'classic';
+    } catch (e2){ err.textContent = 'La sauvegarde n\'a pas pu être créée ou vérifiée. Rien n\'a été changé.'; }
+  }
+  else if (a === 'bkCopy'){ const ok = await copyText($('bkOut').value, $('bkOut')); $('bkMsg').textContent = ok ? '✅ Code copié ! Colle-le dans une note ou un message à toi-même.' : 'Copie impossible automatiquement. Touche le texte, choisis « Tout sélectionner », puis « Copier ».'; }
+  else if (a === 'bkSave'){
+    const code = $('bkOut') ? $('bkOut').value : '', msg = $('bkMsg');
+    if (!code) return;
+    if (!DL){ msg.textContent = 'Enregistrer un fichier n\'est pas possible dans cette fenêtre. Utilise « Copier le code », puis colle-le dans une note ou un e-mail à toi-même.'; return; }
+    const prot = BK.lastMode === 'pass', day = new Date().toISOString().slice(0, 10);
+    const text = 'CALCUL MAGIQUE - sauvegarde ' + (prot ? 'PROTEGEE par mot de passe' : 'classique') + ' du ' + day + '\n' +
+      'Garde ce fichier en lieu sur (e-mail, cloud, ordinateur).\n' + (prot ? 'Sans le mot de passe, il est impossible a rouvrir.\n' : 'Attention : ce fichier est lisible par quiconque le possede.\n') +
+      'Pour restaurer : CALCUL MAGIQUE > Espace parent > MES SAUVEGARDES > Choisir un fichier.\n\n' + code + '\n';
+    DL.save({filename: 'Calcul-Magique-sauvegarde-' + (prot ? 'protegee-' : '') + day + '.txt', data: text}).then(
+      () => { msg.textContent = '✅ Fichier proposé à l\'enregistrement. Vérifie qu\'il apparaît bien dans tes téléchargements, et garde-en une copie hors du téléphone.'; },
+      err => { const c = err && err.code; msg.textContent = c === 'declined' ? 'Enregistrement annulé. Rien n\'a été enregistré.' : (c === 'host_unavailable' ? 'Cette appli ne peut pas enregistrer de fichier. Ouvre CALCUL MAGIQUE dans un navigateur, ou utilise « Copier le code ».' : 'Le fichier n\'a pas pu être enregistré. Utilise « Copier le code » à la place.'); });
+  }
+  else if (a === 'bkPick'){ const f = $('bkFile'); if (f){ f.value = ''; f.click(); } }
+  else if (a === 'bkCheck'){
+    const box = $('bkSum'), pw = $('bkPwIn') ? $('bkPwIn').value : '';
+    try {
+      const r = await parseBackup($('bkIn').value, pw); r.src = BK.fromFile || ''; BK.pending = r; BK.mode = 'replace'; BK.step = 'choose'; renderRestoreView();
+    } catch (err){
+      BK.pending = null;
+      if (err.code === 'needpass' || err.code === 'badpass') box.innerHTML = `<div class="tip ${err.code === 'badpass' ? 'bad' : ''}">🔒 ${esc(err.message)}</div><input class="inp" type="password" id="bkPwIn" autocomplete="off" placeholder="Mot de passe de la sauvegarde" aria-label="Mot de passe de la sauvegarde"><button class="btn2" data-act="bkCheck">🔓 Déverrouiller et vérifier</button>`;
+      else box.innerHTML = `<div class="tip bad">⚠️ ${esc(err.message)}</div>`;
+      if (err.code === 'badpass') box.innerHTML += '<p class="hint">Mot de passe perdu ? Cette sauvegarde ne pourra pas être récupérée, par personne. Les profils actuellement sur ce téléphone ne sont pas touchés.</p>';
+    }
+  }
+  else if (a === 'bkMode'){ BK.mode = d.m === 'add' ? 'add' : 'replace'; renderRestoreView(); }
+  else if (a === 'bkContinue'){ BK.step = 'confirm'; renderRestoreView(); }
+  else if (a === 'bkCancel'){ BK.pending = null; BK.step = 'choose'; renderRestoreView(); }
+  else if (a === 'bkApply' && BK.pending) await applyRestore();
+  else if (a === 'copyUse'){
+    const c = listCopies().find(x => x.key === d.key); if (!c) return;
+    BK.pending = {fixed: fixDb({profiles: c.data.profiles, current: c.data.current}), license: cleanLicense(c.data.license), licenseIgnored: false, info: {encrypted: false, saved: '', rejected: 0, changed: false}, src: 'copie de sécurité du ' + fmtDate(c.t)};
+    BK.mode = 'replace'; BK.step = 'choose'; renderRestoreView(); $('bkSum').scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+  else if (a === 'copyDel1'){ BK.delAsk = d.key; renderCopies(); }
+  else if (a === 'copyNo'){ BK.delAsk = null; renderCopies(); }
+  else if (a === 'copyDel2'){ if (d.key && (d.key.startsWith(COPY_PREFIX) || d.key === KEY_OLDSAFE)){ try { localStorage.removeItem(d.key); } catch (e2) {} } BK.delAsk = null; renderCopies(); }
+  else if (a === 'retrysave'){ persist(); }
+  else if (a === 'reloadapp'){ location.reload(); }
+  else if (a === 'closebanner'){ bootNotes.length = 0; showBanner(); }
+});
+
+/* ---------- application installable (PWA) ---------- */
+const APP_VERSION = 'V5 PWA 1';
+const PWA = {sw: 'none', waiting: null, persisted: null, reloadOK: false,
+  standalone: (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true};
+function pwaPanelHtml(){
+  let st, btn = '';
+  if (PWA.standalone) st = '✅ CALCUL MAGIQUE est installée : elle s\'ouvre en plein écran, sans la barre du navigateur.';
+  else if (!(window.isSecureContext && 'serviceWorker' in navigator)) st = 'L\'installation n\'est possible que depuis l\'adresse HTTPS de l\'appli.';
+  else if (window.__bip){ st = 'Tu peux ajouter CALCUL MAGIQUE à l\'écran d\'accueil.'; btn = '<button class="btn2" data-act="pwainstall">📲 Installer l\'appli</button>'; }
+  else st = 'Pour l\'installer : dans Chrome, touche le menu ⋮ puis « Installer l\'application » (ou « Ajouter à l\'écran d\'accueil »).';
+  const off = PWA.sw === 'ready' ? '✅ Prête à fonctionner sans connexion Internet.' : PWA.sw === 'installing' ? 'Préparation du mode hors connexion…' : 'Mode hors connexion pas encore prêt : ouvre l\'appli une fois avec Internet.';
+  const upd = PWA.waiting ? '<button class="btn2" data-act="pwaupdate">🔄 Mettre à jour (nouvelle version disponible)</button><p class="hint">Tes profils, tes étoiles et tes sauvegardes ne sont pas touchés par la mise à jour.</p>' : '';
+  const sto = PWA.persisted === true ? 'Le téléphone a accepté de protéger les données de l\'appli. Une sauvegarde exportée reste conseillée.' : 'Android peut effacer les données de l\'appli s\'il manque de place, ou si tu effaces les données de Chrome ou désinstalles : exporte régulièrement une sauvegarde (MES SAUVEGARDES).';
+  return `<div class="panel"><h3>📲 Application</h3><p class="m">${st}</p>${btn}<p class="hint">${off}</p>${upd}<p class="hint">${sto}</p><p class="hint">Version : ${APP_VERSION}</p></div>`;
+}
+function pwaInstall(){
+  const e = window.__bip; if (!e) return;
+  window.__bip = null;
+  e.prompt(); if (e.userChoice) e.userChoice.then(() => { try { if (!$('parent').hidden) renderParent(); } catch (x) {} });
+}
+function pwaApplyUpdate(){
+  if (!PWA.waiting) return;
+  persist(); PWA.reloadOK = true;
+  PWA.waiting.postMessage({type: 'SKIP_WAITING'});
+}
+function pwaBar(){
+  let bar = document.getElementById('updBar');
+  if (!PWA.waiting){ if (bar) bar.hidden = true; return; }
+  if (!bar){
+    bar = document.createElement('div'); bar.id = 'updBar'; bar.hidden = true;
+    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:496px;margin:0 auto;background:#fffaf0;color:#241a5c;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 24px rgba(0,0,0,.45);font-size:.95rem';
+    bar.innerHTML = '<span>🔄 Nouvelle version disponible</span><button type="button" style="border:0;border-radius:12px;padding:10px 14px;background:#7c4de0;color:#fff;font-weight:800">Mettre à jour</button>';
+    bar.querySelector('button').addEventListener('click', pwaApplyUpdate);
+    document.body.appendChild(bar);
+  }
+  const home = $('home'); bar.hidden = !(home && !home.hidden);   /* jamais pendant un jeu */
+}
+if (window.matchMedia) { try { matchMedia('(display-mode: standalone)').addEventListener('change', e => { PWA.standalone = e.matches; }); } catch (e) {} }
+window.addEventListener('cm-installed', () => { PWA.standalone = true; });
+if (navigator.storage && navigator.storage.persisted){
+  navigator.storage.persisted().then(p => { PWA.persisted = p; if (!p && navigator.storage.persist) return navigator.storage.persist().then(r => { PWA.persisted = r; }); }).catch(() => {});
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+  setInterval(pwaBar, 1500);
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (PWA.reloadOK){ PWA.reloadOK = false; location.reload(); } });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js', {scope: './'}).then(reg => {
+      const track = w => { if (!w) return; w.addEventListener('statechange', () => {
+        if (w.state === 'installed'){ if (navigator.serviceWorker.controller){ PWA.waiting = w; pwaBar(); } }
+        if (w.state === 'activated' && PWA.sw !== 'ready') PWA.sw = 'ready'; }); };
+      if (reg.waiting && navigator.serviceWorker.controller){ PWA.waiting = reg.waiting; pwaBar(); }
+      if (reg.active) PWA.sw = 'ready';
+      if (reg.installing){ if (PWA.sw !== 'ready') PWA.sw = 'installing'; track(reg.installing); }
+      reg.addEventListener('updatefound', () => track(reg.installing));
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+      setInterval(() => reg.update().catch(() => {}), 3600000);
+    }).catch(() => { PWA.sw = 'error'; });
+  });
+}
+/* en dehors de Claude : le fichier est enregistré par le téléchargement normal d'Android */
+const browserDL = {save: ({filename, data}) => new Promise((res, rej) => { try {
+  const url = URL.createObjectURL(new Blob([data], {type: 'text/plain;charset=utf-8'})), a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000); res({status: 'saved'}); } catch (e) { rej({code: 'failed'}); } })};
+
+/* fichier de sauvegarde choisi par le parent : même vérification que le texte collé */
+let DL = (window.claude && window.claude.use) ? null : browserDL;
+(async () => { try { if (window.claude && window.claude.use) DL = await window.claude.use('downloads'); } catch (e) { DL = null; } })();
+document.addEventListener('input', e => { if (e.target && e.target.id === 'bkIn') BK.fromFile = ''; });
+document.addEventListener('change', async e => {
+  const f = e.target;
+  if (!f || f.id !== 'bkFile' || !parentOK) return;
+  const file = f.files && f.files[0], box = $('bkSum'); if (!file || !box) return;
+  BK.pending = null; BK.step = 'choose';
+  if (file.size === 0){ box.innerHTML = '<div class="tip bad">⚠️ Ce fichier est vide. Rien n\'a été changé.</div>'; return; }
+  if (file.size > 3000000){ box.innerHTML = '<div class="tip bad">⚠️ Ce fichier est beaucoup trop gros pour être une sauvegarde. Rien n\'a été changé.</div>'; return; }
+  let text; try { text = await file.text(); } catch (err) { box.innerHTML = '<div class="tip bad">⚠️ Ce fichier n\'a pas pu être lu. Rien n\'a été changé.</div>'; return; }
+  $('bkIn').value = text; BK.fromFile = 'fichier ' + String(file.name || '').slice(0, 60);
+  const b = document.querySelector('[data-act=bkCheck]'); if (b) b.click();
+});
+
+
+/* ---------- branchements ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  audio();
+  if (t.dataset.go){ sfx.tap(); go(t.dataset.go); return; }
+  if (t.dataset.uni !== undefined){ sfx.tap(); curUni = +t.dataset.uni; go('levels'); return; }
+  if (t.dataset.lvl !== undefined){ const l = +t.dataset.lvl; if (!unlocked(curUni, l)){ sfx.bad(); $('lvlSay').textContent = 'Gagne au moins une étoile au niveau d\'avant pour ouvrir celui-ci !'; setOwl('lvlOwl', 'think'); return; } if (premLocked(curUni, l)){ sfx.tap(); go('premium'); return; } sfx.tap(); startLevel(curUni, l); return; }
+  if (t.classList.contains('choice')){ answer(t); return; }
+});
+$('sayBtn').addEventListener('click', () => { const q = G.qs[G.i]; if (!q) return; const s = db.sound; db.sound = true; speak(q.say); db.sound = s; });
+$('soundBtn').addEventListener('click', () => { db.sound = !db.sound; persist(); $('soundBtn').textContent = db.sound ? '🔊' : '🔇'; if (db.sound) sfx.good(); });
+$('nextBtn').addEventListener('click', () => { sfx.tap(); if (canPlay(G.u, G.l + 1)) startLevel(G.u, G.l + 1); else { curUni = G.u; go('premium'); } });
+$('againBtn').addEventListener('click', () => { sfx.tap(); startLevel(G.u, G.l); });
+
+/* ---------- décor ---------- */
+$('logo').innerHTML = ['CALCUL', 'MAGIQUE'].map((w, k) => '<span>' + [...w].map((ch, i) => `<i style="color:${['#ffc83d', '#ff6fb5', '#4fd1ff', '#8dff7a', '#ff9a3d', '#c59bff'][(i + k * 3) % 6]};animation-delay:${i * .12}s">${ch}</i>`).join('') + '</span>').join('');
+for (let i = 0; i < 26; i++){ const s = document.createElement('span'); s.className = 'tw'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * 3 + 's'; s.style.animationDuration = 2 + Math.random() * 3 + 's'; $('sky').appendChild(s); }
+(async () => {
+  if (!lsSet('calcul-magique-test', '1')) storageOK = false; else { try { localStorage.removeItem('calcul-magique-test'); } catch (e) {} }
+  autoCopy();
+  await refreshLicense();
+  showBanner();
+  if (!db.profiles.length) startEdit(null); else renderHome();
+})();
+})();
+</script>
+</body>
+</html>
