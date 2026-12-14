@@ -2,10 +2,10 @@
    Il ne garde QUE les fichiers de l'appli (code, icônes, polices). Il ne lit, n'écrit et ne supprime JAMAIS
    les données des enfants (profils, étoiles, statistiques, code parental, sauvegardes) : elles sont dans le
    stockage de la page, que ce fichier ne touche pas. */
-const BUILD = '25861a8b5e76';              /* change automatiquement à chaque nouvelle version de l'appli */
+const BUILD = 'bf29e858728a';              /* change automatiquement à chaque nouvelle version de l'appli */
 const SHELL = 'cm-shell-' + BUILD;      /* fichiers de l'appli, une série par version */
 const FONTS = 'cm-fonts';               /* polices Google, conservées d'une version à l'autre */
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+const FILES = ['./', 'index.html', 'politique-confidentialite.html', 'manifest.webmanifest', 'icons/icon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 const INDEX = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', e => {
@@ -25,9 +25,10 @@ self.addEventListener('fetch', e => {
   if (url.origin === self.location.origin){
     e.respondWith((async () => {
       const c = await caches.open(SHELL);
-      const hit = await c.match(req.mode === 'navigate' ? INDEX : req, {ignoreSearch: true});
+      const isApp = req.mode === 'navigate' && (url.pathname === new URL(INDEX).pathname || url.pathname === new URL('./', INDEX).pathname);
+      const hit = await c.match(isApp ? INDEX : req, {ignoreSearch: true});
       if (hit) return hit;
-      try { return await fetch(req); } catch (err) { if (req.mode === 'navigate'){ const h = await c.match(INDEX); if (h) return h; } throw err; }
+      try { return await fetch(req); } catch (err) { if (isApp){ const h = await c.match(INDEX); if (h) return h; } throw err; }
     })());
     return;
   }

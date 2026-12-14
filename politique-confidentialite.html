@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#150f3d">
+<title>Politique de confidentialité – CALCUL MAGIQUE</title>
+<meta name="description" content="Politique de confidentialité de CALCUL MAGIQUE, application de mathématiques pour les enfants de 3 à 12 ans : données enregistrées, services externes, sauvegardes, droits des parents.">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<style>
+:root{--bg:#f7f5ff;--card:#ffffff;--ink:#1f1a47;--muted:#4f4a78;--line:#d9d3f3;--brand:#5b3fd1;--brand-ink:#ffffff;--ok:#e8f6ee;--ok-line:#9fd5b3;--warn:#fff4d6;--warn-line:#e6c25a;--todo:#ffe08a}
+@media (prefers-color-scheme:dark){:root{--bg:#120d33;--card:#1b1550;--ink:#f1eeff;--muted:#c3bce8;--line:#3a3280;--brand:#a58bff;--brand-ink:#120d33;--ok:#12331f;--ok-line:#2f7a4a;--warn:#3a2f0c;--warn-line:#8a6d1c;--todo:#6b5200}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 56px}
+header.top{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+header.top img{width:44px;height:44px;border-radius:12px}
+header.top .app{font-weight:800;letter-spacing:.02em}
+h1{font-size:1.8rem;line-height:1.2;margin:8px 0 6px}
+h2{font-size:1.3rem;line-height:1.3;margin:34px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:18px 0 6px}
+p,li{margin:.5em 0}
+ul,ol{padding-left:1.3em}
+a{color:var(--brand);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:.95rem;margin:0 0 16px}
+.box{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;margin:14px 0}
+.box.ok{background:var(--ok);border-color:var(--ok-line)}
+.box.warn{background:var(--warn);border-color:var(--warn-line)}
+.box h2,.box h3{border:0;margin-top:0;padding-top:0}
+mark.todo{background:var(--todo);color:inherit;padding:1px 5px;border-radius:5px;font-weight:700}
+nav.toc{margin:14px 0 8px}
+nav.toc ol{columns:1;margin:6px 0}
+@media (min-width:640px){nav.toc ol{columns:2;column-gap:28px}}
+nav.toc li{break-inside:avoid;margin:.25em 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.96rem}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:color-mix(in srgb,var(--brand) 14%,transparent);font-weight:700}
+td:first-child{font-weight:700;min-width:8.5em}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--brand) 12%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.back{display:inline-block;margin-top:6px}
+footer{margin-top:34px;color:var(--muted);font-size:.92rem}
+@media print{body{background:#fff;color:#000}.box,.tw{border-color:#999;background:#fff}a{color:#000}header.top img,nav.toc{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <img src="icons/icon-192.png" alt="" width="44" height="44">
+  <span class="app">CALCUL MAGIQUE</span>
+</header>
+
+<main>
+<h1>Politique de confidentialité</h1>
+<p class="meta">Application CALCUL MAGIQUE (version « V5 PWA 1.2 » et suivantes, sauf mention contraire)<br>Dernière mise à jour : 14 décembre 2026</p>
+<p><a class="back" href="./">← Retour à l'application</a></p>
+
+<div class="box ok" id="resume">
+  <h2>En bref</h2>
+  <ul>
+    <li><strong>Aucun compte, aucune publicité, aucune mesure d'audience, aucun traceur, aucun achat</strong> dans l'application.</li>
+    <li>Les prénoms ou surnoms, âges, avatars et la progression saisis par un parent <strong>restent dans l'appareil</strong>. L'éditeur ne les reçoit pas et ne peut pas les consulter.</li>
+    <li>Quand l'appareil est connecté à Internet, deux services techniques reçoivent les informations de connexion habituelles (comme l'adresse IP) : l'<strong>hébergeur de l'application</strong> (GitHub Pages) et le service de <strong>polices de caractères Google Fonts</strong>. Voir la <a href="#tiers">section 5</a>.</li>
+    <li>Un parent peut <strong>consulter, modifier, exporter et effacer</strong> toutes les données depuis l'espace parent, protégé par un code.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="Sommaire">
+  <strong>Sommaire</strong>
+  <ol>
+    <li><a href="#editeur">Qui est l'éditeur ?</a></li>
+    <li><a href="#public">À qui s'adresse l'application ?</a></li>
+    <li><a href="#donnees">Données enregistrées dans l'appareil</a></li>
+    <li><a href="#jamais">Ce que l'application ne fait pas</a></li>
+    <li><a href="#tiers">Connexions Internet et services tiers</a></li>
+    <li><a href="#sauvegardes">Sauvegardes</a></li>
+    <li><a href="#conservation">Conservation et suppression</a></li>
+    <li><a href="#enfants">Protection des enfants</a></li>
+    <li><a href="#securite">Sécurité</a></li>
+    <li><a href="#droits">Vos droits</a></li>
+    <li><a href="#modifs">Modifications de cette politique</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</nav>
+
+<h2 id="editeur">1. Qui est l'éditeur ?</h2>
+<p>CALCUL MAGIQUE est une application éducative de mathématiques éditée par :</p>
+<ul>
+  <li>Éditeur : <mark class="todo">[NOM OU RAISON SOCIALE DE L'ÉDITEUR – À COMPLÉTER]</mark></li>
+  <li>Adresse postale : <mark class="todo">[ADRESSE POSTALE – À COMPLÉTER SI ELLE DOIT ÊTRE PUBLIQUE]</mark></li>
+  <li>Contact : <a href="mailto:wildlaughs67@gmail.com">wildlaughs67@gmail.com</a></li>
+</ul>
+
+<h2 id="public">2. À qui s'adresse l'application ?</h2>
+<p>CALCUL MAGIQUE est destinée aux <strong>enfants de 3 à 12 ans</strong>, qui l'utilisent sous la responsabilité d'un parent ou d'un adulte. Ce sont les adultes qui créent les profils des enfants et qui accèdent à l'espace parent, protégé par un code à 4 chiffres. L'enfant n'a aucun formulaire à remplir, aucun compte à créer et aucun lien extérieur à toucher.</p>
+<p><strong>Conseil :</strong> pour les profils, utilisez de préférence un prénom d'usage ou un surnom plutôt qu'un nom complet. Le champ est limité à 12 caractères.</p>
+
+<h2 id="donnees">3. Données enregistrées dans l'appareil</h2>
+<p>L'application enregistre certaines informations <strong>uniquement dans la mémoire locale de l'appareil</strong> (le stockage du navigateur ou de l'application installée sur l'écran d'accueil). Elles ne sont envoyées nulle part par l'application. L'éditeur n'y a pas accès.</p>
+<div class="tw"><table>
+  <thead><tr><th scope="col">Donnée</th><th scope="col">Détail, raison et origine</th></tr></thead>
+  <tbody>
+    <tr><td>Profils des enfants</td><td>Prénom ou surnom (12 caractères maximum, saisi librement par le parent), avatar (un parmi 12 émojis), âge (de 3 à 12 ans), identifiant technique aléatoire, dates de création et de dernière partie. Jusqu'à 6 profils. <em>Raison :</em> afficher le bon profil et adapter l'expérience de jeu.</td></tr>
+    <tr><td>Progression et statistiques</td><td>Étoiles gagnées par niveau, trésors débloqués, nombre de parties, bonnes et mauvaises réponses par type de calcul (comptage, addition, soustraction, multiplication, division, nombre manquant, priorités). Elles sont produites par le jeu. <em>Raison :</em> garder la progression et la montrer aux parents.</td></tr>
+    <tr><td>Réglages</td><td>Son activé ou coupé, profil actif.</td></tr>
+    <tr><td>Code parental</td><td>Le code à 4 chiffres <strong>n'est pas enregistré</strong> : seule une empreinte calculée (PBKDF2 avec un sel aléatoire et 150 000 itérations) est conservée, avec le compteur d'essais ratés et le blocage temporaire. <em>Raison :</em> réserver l'espace parent aux adultes.</td></tr>
+    <tr><td>Licence Premium</td><td>Si un parent saisit une licence : un jeton signé (référence de licence et date). Il ne contient aucune information sur l'enfant ni sur le parent. Aucun paiement n'est proposé dans l'application.</td></tr>
+    <tr><td>Copies de sécurité locales</td><td>Copies de l'ensemble des données ci-dessus (y compris l'empreinte du code parental), gardées <strong>dans le même appareil</strong>. Jusqu'à 60 copies automatiques, plus celles créées avant une restauration, une remise à zéro ou une suppression de profil. Elles ne sont supprimées que par un parent.</td></tr>
+    <tr><td>Fichiers du mode hors connexion</td><td>Le code de l'application, ses icônes et ses polices sont gardés en cache pour fonctionner sans Internet. Ce ne sont pas des données personnelles.</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Pourquoi ces traitements ?</strong> Ils sont nécessaires au fonctionnement de l'application que vous choisissez d'utiliser : jouer, retrouver la progression, protéger l'espace parent, sauvegarder et restaurer. Aucune autre finalité n'est poursuivie.</p>
+
+<h2 id="jamais">4. Ce que l'application ne fait pas</h2>
+<p>D'après l'examen du code de l'application (réalisé le 14 décembre 2026) :</p>
+<ul>
+  <li>aucun compte, aucune adresse e-mail, aucun numéro de téléphone demandés ;</li>
+  <li>aucune publicité, aucun outil de mesure d'audience ou de statistiques, aucun suivi du comportement, aucun profilage ;</li>
+  <li>aucun cookie, aucun identifiant publicitaire ;</li>
+  <li>aucune bibliothèque ni SDK externe ;</li>
+  <li>aucune géolocalisation, aucun accès au microphone, à l'appareil photo, aux contacts, aux photos ou aux notifications ;</li>
+  <li>aucun envoi de données saisies, de progression ou de statistiques vers un serveur ;</li>
+  <li>aucune vente, aucun partage de données avec des tiers ;</li>
+  <li>aucun lien vers un site extérieur accessible à l'enfant (le seul lien, celui de cette politique, se trouve dans l'espace parent).</li>
+</ul>
+
+<h2 id="tiers">5. Connexions Internet et services tiers</h2>
+<p>L'application fonctionne sans Internet une fois chargée. Quand l'appareil est connecté, les connexions suivantes ont lieu :</p>
+
+<h3>5.1 Hébergement de l'application (GitHub Pages)</h3>
+<p>L'application est téléchargée depuis le site <code>wildlaughs67-creator.github.io</code>, hébergé par GitHub, Inc. Comme pour tout site web, l'hébergeur reçoit techniquement des informations de connexion (par exemple l'adresse IP, le type d'appareil ou de navigateur, la date et l'heure). Ce traitement relève de la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>. L'éditeur n'utilise aucun outil de mesure d'audience sur l'application.</p>
+
+<h3>5.2 Polices de caractères (Google Fonts)</h3>
+<p>Les textes de l'application utilisent les polices « Baloo 2 » et « Nunito », chargées depuis les serveurs de Google (<code>fonts.googleapis.com</code> et <code>fonts.gstatic.com</code>). Quand l'appareil est en ligne, il peut demander ces polices à Google, qui reçoit alors les informations de connexion habituelles (comme l'adresse IP). Les polices déjà reçues sont gardées pour le mode hors connexion, où aucune demande n'est faite. Aucune donnée de l'enfant (prénom, âge, progression) n'est incluse dans ces demandes. Ce traitement relève de la <a href="https://policies.google.com/privacy" rel="noopener">politique de confidentialité de Google</a>.</p>
+
+<h3>5.3 Synthèse vocale</h3>
+<p>L'application peut lire les questions à voix haute avec la <strong>voix intégrée à l'appareil</strong> (fonction « synthèse vocale » du navigateur). Le texte lu est uniquement l'énoncé de la question de mathématiques (par exemple « Combien y a-t-il de fraises ? ») : il ne contient jamais le prénom ni aucune donnée de l'enfant. L'application n'enregistre pas de voix et n'utilise pas le microphone. Selon le téléphone, le moteur vocal de l'appareil peut être fourni par le fabricant ou par Google, et certaines voix peuvent fonctionner en ligne : cela dépend du réglage de l'appareil et échappe à l'application. Le son peut être coupé à tout moment.</p>
+
+<h3>5.4 Google Play</h3>
+<p>Si l'application est installée depuis Google Play, Google traite ses propres données pour la distribution et l'installation, selon sa <a href="https://policies.google.com/privacy" rel="noopener">politique de confidentialité</a>. Ces données ne sont pas collectées par l'application elle-même.</p>
+
+<p>Google LLC et GitHub, Inc. sont des sociétés américaines : leurs traitements, y compris d'éventuels transferts hors de l'Union européenne, sont encadrés par leurs propres politiques et garanties.</p>
+
+<h2 id="sauvegardes">6. Sauvegardes</h2>
+<p>Dans l'espace parent, la rubrique « MES SAUVEGARDES » permet d'exporter les profils sous forme de <strong>fichier texte ou de code à copier</strong>, et de les restaurer.</p>
+<ul>
+  <li><strong>Contenu :</strong> prénoms ou surnoms, avatars, âges, étoiles, niveaux, statistiques, et la licence Premium s'il y en a une. <strong>Jamais</strong> le code parental, ni le verrou d'essais, ni le réglage du son.</li>
+  <li><strong>Sauvegarde classique :</strong> lisible par toute personne qui possède le fichier ou le code. À garder pour soi.</li>
+  <li><strong>Sauvegarde protégée :</strong> chiffrée (AES-GCM, clé dérivée du mot de passe par PBKDF2 avec 200 000 itérations). <strong>Un mot de passe perdu rend la sauvegarde impossible à rouvrir, pour tout le monde, y compris l'éditeur.</strong> Un mot de passe court peut être deviné par quelqu'un qui possède le fichier.</li>
+  <li><strong>Où va le fichier ?</strong> L'application ne l'envoie nulle part. C'est le parent qui choisit où le ranger (téléchargements du téléphone, e-mail, stockage en ligne…), et qui est alors responsable de ce lieu.</li>
+  <li><strong>Restauration :</strong> le fichier choisi est lu dans l'appareil uniquement. Il est vérifié, comparé aux données actuelles, puis n'est appliqué qu'après confirmation d'un parent, avec une copie de sécurité de l'état précédent.</li>
+</ul>
+<div class="box warn">
+  <strong>À savoir :</strong> les copies de sécurité automatiques sont rangées au même endroit que les données. Elles ne protègent <strong>pas</strong> contre un téléphone perdu, cassé ou changé, ni contre l'effacement des données de l'application. Seul un fichier de sauvegarde gardé ailleurs le permet.
+</div>
+
+<h2 id="conservation">7. Conservation et suppression</h2>
+<p>Les données restent dans l'appareil tant qu'un parent ne les supprime pas, ou tant que les données de l'application ne sont pas effacées. L'éditeur ne reçoit aucune de ces données et n'a donc pas de durée de conservation de son côté. Pour effacer :</p>
+<ol>
+  <li><strong>Un profil ou sa progression :</strong> espace parent → profil de l'enfant → « ✏️ Modifier » → « Remettre la progression à zéro » ou « Supprimer ce profil » (avec confirmation).</li>
+  <li><strong>Les copies de sécurité :</strong> la suppression ou la remise à zéro d'un profil crée une copie de sécurité de l'état précédent, qui conserve donc ces données. Pour les effacer aussi : espace parent → « MES SAUVEGARDES » → « 3. Copies de sécurité automatiques » → supprimer les copies concernées.</li>
+  <li><strong>Tout effacer d'un coup :</strong> dans Android, effacer les données du site ou de l'application CALCUL MAGIQUE (Paramètres → Applications → Chrome ou CALCUL MAGIQUE → Stockage → Effacer les données), ou désinstaller l'application.</li>
+  <li><strong>Les fichiers de sauvegarde déjà exportés</strong> restent là où le parent les a rangés : il faut les supprimer à cet endroit.</li>
+</ol>
+<p>Inversement, Android peut effacer les données d'une application si elle manque de place ou si les données du navigateur sont effacées. L'application ne peut pas l'empêcher : c'est pourquoi un fichier de sauvegarde exporté est conseillé.</p>
+
+<h2 id="enfants">8. Protection des enfants</h2>
+<ul>
+  <li>L'application est conçue pour des enfants de 3 à 12 ans, sans publicité, sans achat intégré, sans réseau social, sans discussion et sans lien extérieur accessible à l'enfant.</li>
+  <li>L'éditeur ne collecte aucune donnée personnelle d'enfant : les profils sont créés et gérés par un adulte, et ils restent dans l'appareil.</li>
+  <li>Aucun consentement n'est demandé à l'enfant. Les seules informations saisies sont celles que le parent choisit d'entrer pour créer un profil.</li>
+  <li>Les réglages sensibles (profils, sauvegardes, licence, effacement) sont réservés à l'espace parent, protégé par un code et par un blocage après plusieurs essais ratés.</li>
+</ul>
+
+<h2 id="securite">9. Sécurité</h2>
+<ul>
+  <li>Le code parental est stocké sous forme d'empreinte (jamais en clair). Après 5 erreurs, l'accès est bloqué 30 secondes, puis de plus en plus longtemps (2 minutes, 10 minutes, jusqu'à 1 heure). Un lien « Code oublié ? » permet de choisir un nouveau code après deux calculs d'adulte.</li>
+  <li>L'espace parent se referme automatiquement après un moment d'inactivité ou si l'application reste en arrière-plan.</li>
+  <li>L'application est chargée en HTTPS depuis son hébergeur.</li>
+  <li><strong>Limite :</strong> l'application fonctionne sans serveur. Le code parental est une barrière de confort, pas un coffre-fort : une personne qui a accès au téléphone déverrouillé et aux données du navigateur peut techniquement les lire. Verrouillez votre téléphone.</li>
+</ul>
+
+<h2 id="droits">10. Vos droits</h2>
+<p>Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité. Comme les données ne sont enregistrées que dans votre appareil et que l'éditeur ne les reçoit pas, <strong>vous les exercez directement dans l'application</strong> :</p>
+<ul>
+  <li><strong>Accès :</strong> espace parent (suivi de chaque enfant) et export dans « MES SAUVEGARDES ».</li>
+  <li><strong>Rectification :</strong> modification du profil (prénom ou surnom, avatar, âge).</li>
+  <li><strong>Effacement :</strong> voir la <a href="#conservation">section 7</a>.</li>
+  <li><strong>Portabilité :</strong> le fichier de sauvegarde peut être restauré dans une autre installation de l'application.</li>
+</ul>
+<p>Pour toute question, écrivez à <a href="mailto:wildlaughs67@gmail.com">wildlaughs67@gmail.com</a>. L'éditeur ne pouvant ni retrouver ni modifier à distance les données de votre appareil, il vous indiquera comment procéder dans l'application. Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de l'autorité de protection des données de votre pays, en France la <a href="https://www.cnil.fr/" rel="noopener">CNIL</a>.</p>
+
+<h2 id="modifs">11. Modifications de cette politique</h2>
+<p>Cette politique peut évoluer, par exemple si une fonction est ajoutée (achat Premium, nouveau service). Toute évolution qui change la façon dont des données sont traitées sera publiée ici, avec une nouvelle date de mise à jour, avant d'entrer en vigueur dans l'application.</p>
+
+<h2 id="contact">12. Contact</h2>
+<p>Pour toute question sur cette politique ou sur la protection des données dans CALCUL MAGIQUE : <a href="mailto:wildlaughs67@gmail.com">wildlaughs67@gmail.com</a></p>
+<p><a class="back" href="./">← Retour à l'application</a></p>
+</main>
+
+<footer>
+  <p>CALCUL MAGIQUE – Politique de confidentialité – mise à jour du 14 décembre 2026.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1282,7 +1282,7 @@ document.addEventListener('click', async e => {
 });
 
 /* ---------- application installable (PWA) ---------- */
-const APP_VERSION = 'V5 PWA 1.1';
+const APP_VERSION = 'V5 PWA 1.2';
 const PWA = {sw: 'none', waiting: null, persisted: null, reloadOK: false,
   standalone: (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true};
 function pwaPanelHtml(){
@@ -1294,7 +1294,7 @@ function pwaPanelHtml(){
   const off = PWA.sw === 'ready' ? '✅ Prête à fonctionner sans connexion Internet.' : PWA.sw === 'installing' ? 'Préparation du mode hors connexion…' : 'Mode hors connexion pas encore prêt : ouvre l\'appli une fois avec Internet.';
   const upd = PWA.waiting ? '<button class="btn2" data-act="pwaupdate">🔄 Mettre à jour (nouvelle version disponible)</button><p class="hint">Tes profils, tes étoiles et tes sauvegardes ne sont pas touchés par la mise à jour.</p>' : '';
   const sto = PWA.persisted === true ? 'Le téléphone a accepté de protéger les données de l\'appli. Une sauvegarde exportée reste conseillée.' : 'Android peut effacer les données de l\'appli s\'il manque de place, ou si tu effaces les données de Chrome ou désinstalles : exporte régulièrement une sauvegarde (MES SAUVEGARDES).';
-  return `<div class="panel"><h3>📲 Application</h3><p class="m">${st}</p>${btn}<p class="hint">${off}</p>${upd}<p class="hint">${sto}</p><p class="hint">Version : ${APP_VERSION}</p></div>`;
+  return `<div class="panel"><h3>📲 Application</h3><p class="m">${st}</p>${btn}<p class="hint">${off}</p>${upd}<p class="hint">${sto}</p><p class="hint">Version : ${APP_VERSION}</p><p class="hint"><a href="politique-confidentialite.html" target="_blank" rel="noopener" style="color:inherit;font-weight:700">🔒 Politique de confidentialité</a></p></div>`;
 }
 function pwaInstall(){
   const e = window.__bip; if (!e) return;
