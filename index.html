@@ -526,11 +526,21 @@ const sfx = {
   bad: () => { tone(260, 0, .22, 'sine', .15); tone(210, .14, .3, 'sine', .13); },
   win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .12, i === 6 ? .6 : .14, 'square', .07))
 };
+/* Texte envoyé à la voix : le texte de la question, dans lequel seuls les SIGNES de calcul sont lus à voix haute (+ → « plus », etc.).
+   Un « ? » n'est lu « combien » que s'il est l'inconnue d'un calcul (collé à un signe : « 5 + ? = 10 »).
+   À la fin d'une phrase (« … de fraises ? », « … ça fait combien ? ») c'est de la ponctuation : on n'ajoute AUCUN mot. */
+function speakText(text){
+  const SIG = '+−×÷=(', FIN = '+−×÷=)';
+  return String(text)
+    .replace(/\?/g, (m, i, s) => { const av = s.slice(0, i).trimEnd().slice(-1), ap = s.slice(i + 1).trimStart().charAt(0); return (av === '' || SIG.includes(av) || (ap !== '' && FIN.includes(ap))) ? ' combien ?' : m; })
+    .replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ')
+    .replace(/\s+/g, ' ').trim();
+}
 function speak(text){
   if (!db.sound) return;
   try {
     const s = window.speechSynthesis; if (!s) return; s.cancel();
-    const t = text.replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ').replace(/\?/g, ' combien ?');
+    const t = speakText(text);
     const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9; u.pitch = 1.15;
     const v = s.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; s.speak(u);
   } catch (e) {}
@@ -1272,7 +1282,7 @@ document.addEventListener('click', async e => {
 });
 
 /* ---------- application installable (PWA) ---------- */
-const APP_VERSION = 'V5 PWA 1';
+const APP_VERSION = 'V5 PWA 1.1';
 const PWA = {sw: 'none', waiting: null, persisted: null, reloadOK: false,
   standalone: (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true};
 function pwaPanelHtml(){
