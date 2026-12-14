@@ -13,10 +13,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script>window.__bip=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;});addEventListener('appinstalled',function(){window.__bip=null;window.dispatchEvent(new Event('cm-installed'));});</script>
 <title>CALCUL MAGIQUE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800;900&display=swap">
 <style>
+@font-face{font-family:"Nunito";font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/Nunito-latin.woff) format("woff")}
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/Baloo2-latin.woff) format("woff")}
 /* Layout: one phone-width column (max 520px) of full-screen "pages": accueil, univers, niveaux, jeu, résultat, trésors. Single committed look: enchanted night sky, each universe re-tints the sky. */
 :root{
   --night:#150f3d;
@@ -550,7 +549,7 @@ function speak(text){
 const ITEMS = [{e: '🍎', n: 'pommes'}, {e: '⭐', n: 'étoiles'}, {e: '🐟', n: 'poissons'}, {e: '🎈', n: 'ballons'}, {e: '🍓', n: 'fraises'}, {e: '🐥', n: 'poussins'}, {e: '🦋', n: 'papillons'}];
 const grp = (e, n, gone) => '<span class="grp">' + Array.from({length: n}, (_, i) => `<span class="${gone && i >= n - gone ? 'gone' : ''}">${e}</span>`).join('') + '</span>';
 const Q = (q, ans, extra) => Object.assign({q, ans, say: q.replace('= ?', '')}, extra);
-const gCount = max => () => { const n = R(1, max), it = pick(ITEMS); return {txt: `Combien y a-t-il de ${it.n} ?`, vis: grp(it.e, n), q: `${n} ${it.e}`, ans: n, say: `Combien y a-t-il de ${it.n} ?`, near: [n + 1, n - 1]}; };
+const gCount = max => () => { const n = R(1, max), it = pick(ITEMS); return {txt: `Combien y a-t-il ${/^[aeiouéèêh]/i.test(it.n) ? "d'" : 'de '}${it.n} ?`, vis: grp(it.e, n), q: `${n} ${it.e}`, ans: n, say: `Combien y a-t-il ${/^[aeiouéèêh]/i.test(it.n) ? "d'" : 'de '}${it.n} ?`, near: [n + 1, n - 1]}; };
 const gAddPic = () => { const a = R(1, 4), b = R(1, 5 - a), it = pick(ITEMS); return {vis: grp(it.e, a) + '<span class="op">+</span>' + grp(it.e, b), q: `${a} + ${b} = ?`, ans: a + b, say: `${a} plus ${b}, ça fait combien ?`}; };
 const gMixPic = () => { const it = pick(ITEMS);
   if (Math.random() < .5){ const a = R(2, 6), b = R(2, 10 - a); return {vis: grp(it.e, a) + '<span class="op">+</span>' + grp(it.e, b), q: `${a} + ${b} = ?`, ans: a + b, say: `${a} plus ${b}, ça fait combien ?`}; }
@@ -971,6 +970,7 @@ function renderParent(){
    </div>
    <div class="panel" style="border:3px solid #7c4de0"><h3>💾 MES SAUVEGARDES</h3>
      <p class="m">Exporte un fichier pour ne rien perdre si tu changes de téléphone, ou restaure une sauvegarde.</p>
+     <div class="tip bad" style="margin:8px 0"><b>⚠️ Pense à exporter une sauvegarde régulièrement</b> (par exemple une fois par semaine, et après chaque gros progrès).<br>Garde le fichier <b>ailleurs que sur ce téléphone</b> : sur un ordinateur, une clé USB, ou envoyé par e-mail à toi-même. Les profils et les copies automatiques sont <b>tous dans ce téléphone</b> : si les données de l'appli sont effacées, ou si le téléphone est perdu, cassé ou changé, ils disparaissent avec lui.</div>
      <button class="btn2" data-act="mybackups">💾 Ouvrir MES SAUVEGARDES</button>
      <p class="hint">${(() => { const c = listCopies()[0]; return c ? 'Dernière copie automatique (sur ce téléphone) : ' + fmtDate(c.t) + '.' : 'Aucune copie automatique pour le moment.'; })()}</p></div>
    ${pwaPanelHtml()}
@@ -1282,7 +1282,7 @@ document.addEventListener('click', async e => {
 });
 
 /* ---------- application installable (PWA) ---------- */
-const APP_VERSION = 'V5 PWA 1.2';
+const APP_VERSION = 'V5 PWA 1.3';
 const PWA = {sw: 'none', waiting: null, persisted: null, reloadOK: false,
   standalone: (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true};
 function pwaPanelHtml(){
