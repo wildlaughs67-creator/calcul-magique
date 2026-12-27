@@ -2,7 +2,7 @@
    Il ne garde QUE les fichiers de l'appli (code, icônes, polices). Il ne lit, n'écrit et ne supprime JAMAIS
    les données des enfants (profils, étoiles, statistiques, code parental, sauvegardes) : elles sont dans le
    stockage de la page, que ce fichier ne touche pas. */
-const BUILD = '3de6f4df2455';              /* change automatiquement à chaque nouvelle version de l'appli */
+const BUILD = 'd3089756cdb4';              /* change automatiquement à chaque nouvelle version de l'appli */
 const SHELL = 'cm-shell-' + BUILD;      /* fichiers de l'appli, une série par version */
 const OLD_FONTS = 'cm-fonts';           /* ancien cache des polices Google (versions 1.0 à 1.2) : supprimé, les polices sont maintenant dans l'appli */
 const FILES = ['./', 'index.html', 'politique-confidentialite.html', 'manifest.webmanifest', 'icons/icon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/Nunito-latin.woff', 'fonts/Baloo2-latin.woff'];
