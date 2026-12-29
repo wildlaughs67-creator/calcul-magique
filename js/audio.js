@@ -65,12 +65,13 @@ CM.voices = () => {
   } catch (e) { return []; }
 };
 try { if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
-function speak(text, force){
+function speak(text, force, lang){
   const d = CM.store.db; if (!d || (!force && (!d.sound || !d.voice))) return;
   try {
     const s = window.speechSynthesis; if (!s) return; s.cancel();
     const t = speakText(text);
     const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = d.vrate || .9; u.pitch = d.vpitch || 1.1;
+    if (lang === 'en'){ const en = s.getVoices().find(x => /^en[-_]GB/i.test(x.lang)) || s.getVoices().find(x => /^en/i.test(x.lang)); u.lang = en ? en.lang : 'en-GB'; if (en) u.voice = en; u.rate = Math.min(u.rate, .85); s.speak(u); return; }
     const all = CM.voices(), v = (d.voiceName && all.find(x => x.name === d.voiceName)) || all[0]; if (v){ u.voice = v; u.lang = v.lang; } s.speak(u);
   } catch (e) {}
 }

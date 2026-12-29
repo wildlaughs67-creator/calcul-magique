@@ -66,7 +66,7 @@ CM.session = (() => {
     $('#qIn').innerHTML = typed ? CM.keypad.html() : `<div class="choices n${q.choices.length}" id="choices">${q.choices.map(c => `<button class="ch" data-act="pick" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
     if (typed) CM.keypad.bind(v => answer(v), 7);
     chips();
-    const auto = S.p.age <= 6 || S.cfg.mode === 'parcours' && S.cfg.u === 0; if (auto) setTimeout(() => S && !S.done && speak(q.say), 350);
+    const auto = S.p.age <= 6 || S.cfg.mode === 'parcours' && S.cfg.u === 0; if (auto) setTimeout(() => S && !S.done && speak(q.say, false, CM.langOf(q)), 350);
   }
   function answer(v, btn){
     if (!S || S.done || S.lock) return; const q = S.q; v = String(v).trim();
@@ -110,7 +110,7 @@ CM.session = (() => {
   CM.screens.session = screen;
   CM.acts.pick = t => answer(t.dataset.v, t);
   CM.acts.nextq = () => { if (S) { S.lock = false; ask(); } };
-  CM.acts.say = () => { if (S && S.q) speak(S.q.say); };
+  CM.acts.say = () => { if (S && S.q) speak(S.q.say, false, CM.langOf(S.q)); };
   CM.acts.quit = async () => {
     if (!S) return CM.go('home');
     const tallied = S.tallies.length; const yes = await CM.confirm(S.cfg.mode === 'parcours' ? 'Tu veux arrêter ? Cette partie ne comptera pas.' : tallied >= 3 ? 'Tu veux arrêter ? Ce que tu as déjà réussi sera enregistré.' : 'Tu veux vraiment arrêter ?', 'Oui, arrêter', 'Continuer');
