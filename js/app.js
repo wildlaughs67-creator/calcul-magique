@@ -42,7 +42,7 @@
     const ts = CM.store.totalStars(p), st = CM.cat.stageOf(ts), nx = nextStage(ts), sug = CM.exo.suggestedUni(p);
     const regions = CM.exo.UNIS.map((u, i) => { const got = u.levels.reduce((s, _, l) => s + (p.stars[i + '-' + l] || 0), 0); return `<button class="region r${i}" data-act="gouni" data-u="${i}" style="--c1:${u.c1};--c2:${u.c2}"><span class="re">${u.emoji}</span><b>${esc(u.name)}</b><small>${esc(u.age)} · ⭐ ${got}/${u.levels.length * 3}</small>${i === sug ? '<i class="tag">Pour toi</i>' : ''}</button>`; }).join('');
     const done = p.missions.list.filter(m => m.done).length;
-    const soon = [['📖', 'Forêt des Mots'], ['🧪', 'Planète des Sciences'], ['🌍', 'Continent des Explorateurs'], ['🏺', 'Royaume des Histoires'], ['🇬🇧', 'Îles de l\'Anglais'], ['🧩', 'Vallée des Énigmes'], ['🎨', 'Royaume de la Créativité']].map(s => `<div class="soon" aria-disabled="true"><span>${s[0]}</span><b>${s[1]}</b><small>En construction</small></div>`).join('');
+    const soon = [['🧪', 'Planète des Sciences'], ['🌍', 'Continent des Explorateurs'], ['🏺', 'Royaume des Histoires'], ['🇬🇧', 'Îles de l\'Anglais'], ['🧩', 'Vallée des Énigmes'], ['🎨', 'Royaume de la Créativité']].map(s => `<div class="soon" aria-disabled="true"><span>${s[0]}</span><b>${s[1]}</b><small>En construction</small></div>`).join('');
     return `${bar(p)}<div class="hero"><button class="owl-hero" data-act="orion" aria-label="Toucher Orion">${owl('happy')}</button><div class="bubble" id="hBub">${esc(greet(p))}</div></div>
       <p class="stage">${CM.cat.STAGES[st][1]}${nx ? ` · encore ${nx[0] - ts} ⭐ pour devenir <b>${esc(nx[1])}</b>` : ' · niveau maximum !'}</p>
       <h2 class="sec">🔢 Royaume des Nombres</h2><div class="regions">${regions}</div>
@@ -53,6 +53,7 @@
         <button class="tile" data-act="goalbum"><span>🏆</span><b>Album</b></button>
         <button class="tile" data-act="gocastle"><span>🏰</span><b>Mon château</b></button>
         <button class="tile" data-act="startreview"><span>🔁</span><b>À revoir</b>${p.review.length ? `<i class="tag">${p.review.length}</i>` : ''}</button></div>
+      <h2 class="sec">📖 Forêt des Mots</h2><div class="regions"><button class="region r0" data-act="gomots" style="--c1:#1f7a4d;--c2:#0d4a33"><span class="re">📖</span><b>Français</b><small>CP au CM2 · lecture, conjugaison, orthographe…</small></button></div>
       <h2 class="sec">🌌 Prochains royaumes</h2><p class="sub">Ils arrivent dans les prochaines versions. Ils ne sont pas encore jouables.</p><div class="soons">${soon}</div>
       <div id="upd" class="upd" hidden>✨ Nouvelle version prête ! <button class="mini" data-act="doupdate">Mettre à jour</button></div>`;
   };

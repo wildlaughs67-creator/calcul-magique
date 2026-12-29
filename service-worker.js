@@ -1,10 +1,10 @@
 /* CALCUL MAGIQUE 2 - service worker.
    Il garde UNIQUEMENT les fichiers de l'appli (code, icônes, polices) pour jouer sans Internet.
    Il ne lit, n'écrit et ne supprime JAMAIS les données des enfants (stockées dans la page). */
-const BUILD = '0c0103fb40';
+const BUILD = '323b5b5f09';
 const SHELL = 'cm2-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'politique-confidentialite.html', 'manifest.webmanifest', 'css/style.css',
-  'js/core.js', 'js/store.js', 'js/backup.js', 'js/audio.js', 'js/orion.js', 'js/exo.js', 'js/rewards.js', 'js/session.js', 'js/games.js', 'js/parent.js', 'js/app.js',
+  'js/core.js', 'js/store.js', 'js/backup.js', 'js/audio.js', 'js/orion.js', 'js/exo.js', 'js/rewards.js', 'js/session.js', 'js/games.js', 'js/mots.js', 'js/parent.js', 'js/app.js',
   'icons/icon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/Nunito-latin.woff', 'fonts/Baloo2-latin.woff'];
 const INDEX = new URL('index.html', self.registration.scope).href;
 self.addEventListener('install', e => {

@@ -74,7 +74,7 @@ a{color:#9fe3ff}
 .why{background:rgba(255,255,255,.95);color:#2a1d6e;border-radius:16px;padding:12px;margin:8px 0;text-align:left;font-weight:700}.fb{min-height:10px}
 .kp{margin:6px auto;max-width:320px}.kpv{background:rgba(0,0,0,.35);border-radius:16px;font-family:"Baloo 2";font-size:2rem;font-weight:800;text-align:center;min-height:54px;margin-bottom:8px}
 .kpg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kb{min-height:56px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-family:"Baloo 2";font-size:1.5rem;font-weight:800}.kb.ok{background:var(--ok);color:#06382a}.kb.alt{background:rgba(255,255,255,.2)}
-.gridg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.25);min-height:150px}.gcard .ge{font-size:2.2rem}.gcard small{color:var(--soft);font-size:.78rem}.gcard .gs{margin-top:auto;font-style:normal}
+.gridg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.skc,.gcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.25);min-height:150px}.gcard .ge{font-size:2.2rem}.gcard small{color:var(--soft);font-size:.78rem}.gcard .gs{margin-top:auto;font-style:normal}
 .balloons{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:14px 0;padding:6px}
 .balloon{position:relative;height:110px;border-radius:50% 50% 48% 48%;font-family:"Baloo 2";font-weight:800;font-size:1.7rem;color:#2a1d6e;animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s);box-shadow:inset -10px -10px 20px rgba(0,0,0,.15)}
 .balloon:after{content:"";position:absolute;left:50%;bottom:-18px;width:2px;height:20px;background:#fff8}
@@ -105,3 +105,5 @@ a{color:#9fe3ff}
 .spark{animation:twinkle 2s infinite;transform-box:fill-box;transform-origin:center}@keyframes twinkle{50%{opacity:.3;transform:scale(1.3)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media (max-width:360px){.regions,.gridg{grid-template-columns:1fr}.qtxt{font-size:1.4rem}}
+
+.skc .ge{font-size:2.2rem}.skc small{color:var(--soft);font-size:.78rem}.skc .gs{margin-top:auto;font-style:normal;font-size:.8rem}

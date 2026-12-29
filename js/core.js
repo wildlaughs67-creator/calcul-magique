@@ -1,6 +1,6 @@
 /* CALCUL MAGIQUE 2 — noyau : outils, navigation, fenêtres, effets visuels */
 'use strict';
-const CM = window.CM = {VERSION: '2.0.0', acts: {}, screens: {}, leave: [], cur: null};
+const CM = window.CM = {VERSION: '2.1.0', acts: {}, screens: {}, leave: [], cur: null};
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
