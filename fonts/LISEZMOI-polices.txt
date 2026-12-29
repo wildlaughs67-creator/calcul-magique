@@ -1,0 +1,18 @@
+POLICES INTEGREES A CALCUL MAGIQUE
+
+Les polices « Nunito » et « Baloo 2 » sont distribuees avec l'application (dossier fonts/) :
+l'application ne contacte plus Google pour les charger.
+
+- Nunito  : Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+- Baloo 2 : Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+
+Licence : SIL Open Font License, Version 1.1 (texte complet : OFL-Nunito.txt et OFL-Baloo2.txt).
+Aucun « Reserved Font Name » n'est declare dans ces notices de copyright.
+
+Source des fichiers d'origine : depot officiel https://github.com/google/fonts (dossiers ofl/nunito et ofl/baloo2),
+commit 97b86ff6f36da243cc5de16185f9e82eebec2970 (11 decembre 2026).
+
+Modifications apportees (permises par la licence) : les polices variables d'origine ont ete reduites aux
+caracteres latins utilises (lettres, chiffres, ponctuation, accents), aux graisses utilisees par l'application
+(Nunito 700 a 900, Baloo 2 600 a 800) et converties au format WOFF. Les noms de polices sont inchanges.
+Les polices ne sont pas vendues seules.
