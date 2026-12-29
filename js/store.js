@@ -54,7 +54,7 @@ CM.store = (() => {
   }
   function fixDb(d){
     d = obj(d); const b = blank();
-    b.sound = d.sound !== false; b.music = !!d.music; b.voice = d.voice !== false; b.created = +d.created > 0 ? +d.created : b.created;
+    b.sound = d.sound !== false; b.music = !!d.music; b.voice = d.voice !== false; b.voiceName = typeof d.voiceName === 'string' ? d.voiceName.slice(0, 120) : ''; b.vrate = Math.min(1.2, Math.max(.6, +d.vrate || .9)); b.vpitch = Math.min(1.4, Math.max(.8, +d.vpitch || 1.1)); b.created = +d.created > 0 ? +d.created : b.created;
     const pin = obj(d.pin);
     if (typeof pin.salt === 'string' && /^[0-9a-f]{32}$/.test(pin.salt) && typeof pin.hash === 'string' && /^[0-9a-f]{64}$/.test(pin.hash) && +pin.it >= 1000 && +pin.it <= 2e6) b.pin = {salt: pin.salt, it: Math.floor(+pin.it), hash: pin.hash};
     const l = obj(d.lock); b.lock = {fails: num(l.fails, 99), until: +l.until > 0 ? +l.until : 0, level: clamp(num(l.level, 9), 0, 9)};

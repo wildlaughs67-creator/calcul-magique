@@ -1,7 +1,7 @@
 /* CALCUL MAGIQUE 2 - service worker.
    Il garde UNIQUEMENT les fichiers de l'appli (code, icônes, polices) pour jouer sans Internet.
    Il ne lit, n'écrit et ne supprime JAMAIS les données des enfants (stockées dans la page). */
-const BUILD = '323b5b5f09';
+const BUILD = 'aa118eee4c';
 const SHELL = 'cm2-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'politique-confidentialite.html', 'manifest.webmanifest', 'css/style.css',
   'js/core.js', 'js/store.js', 'js/backup.js', 'js/audio.js', 'js/orion.js', 'js/exo.js', 'js/rewards.js', 'js/session.js', 'js/games.js', 'js/mots.js', 'js/parent.js', 'js/app.js',

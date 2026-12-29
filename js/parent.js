@@ -84,7 +84,11 @@ CM.parent = (() => {
     const old = CM.store.readOld(); const sw = (id, on, label) => `<label class="sw"><input type="checkbox" id="${id}" data-act="pset" data-k="${id}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
     return `<div class="topbar"><button class="icon" data-act="pclose" aria-label="Fermer">✕</button><h1 class="h">Espace parent</h1></div>
       <section class="psec"><h2>👧 Les enfants</h2>${db.profiles.map(childCard).join('') || '<p>Aucun profil.</p>'}<button class="btn" data-act="padd">➕ Ajouter un enfant</button></section>
-      <section class="psec"><h2>⚙️ Réglages</h2>${sw('sound', db.sound, 'Sons et bruitages')}${sw('music', db.music, 'Musique douce')}${sw('voice', db.voice, 'Voix d\'Orion (synthèse vocale de l\'appareil)')}<p class="sub">La voix dépend des voix installées sur le téléphone. Si le bouton 🔊 reste muet : Paramètres Android › Synthèse vocale.</p></section>
+      <section class="psec"><h2>⚙️ Réglages</h2>${sw('sound', db.sound, 'Sons et bruitages')}${sw('music', db.music, 'Musique douce')}${sw('voice', db.voice, 'Voix d\'Orion (synthèse vocale de l\'appareil)')}<div class="vbox"><label class="fld">Voix d'Orion<select id="vname" class="inp"><option value="">Automatique (la plus naturelle)</option>${CM.voices().map(v => `<option value="${esc(v.name)}" ${v.name === db.voiceName ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label>
+      <label class="fld">Vitesse : <span id="vrv">${(db.vrate || .9).toFixed(2)}</span><input id="vrate" type="range" min=".6" max="1.2" step=".05" value="${db.vrate || .9}" class="rng"></label>
+      <label class="fld">Hauteur : <span id="vpv">${(db.vpitch || 1.1).toFixed(2)}</span><input id="vpitch" type="range" min=".8" max="1.4" step=".05" value="${db.vpitch || 1.1}" class="rng"></label>
+      <button class="btn alt" data-act="vtest">🔊 Écouter Orion</button></div>
+      <p class="sub">${CM.voices().length ? CM.voices().length + ' voix française(s) trouvée(s) sur ce téléphone.' : 'Aucune voix française trouvée.'} Pour des voix plus naturelles : Paramètres Android › Synthèse vocale › Synthèse vocale Google › Installer les données vocales (français, qualité haute).</p></section>
       <section class="psec"><h2>💾 Sauvegardes</h2><p>La progression est enregistrée <b>uniquement sur ce téléphone</b>. Une sauvegarde permet de la retrouver si on change de téléphone ou si les données du navigateur sont effacées.</p>
       <div class="rbtns"><button class="btn" data-act="bexport" data-p="0">📤 Créer une sauvegarde</button><button class="btn alt" data-act="bexport" data-p="1">🔒 Avec mot de passe</button><button class="btn alt" data-act="bimport">📥 Restaurer un code</button>${old.length ? `<button class="btn gold" data-act="bold">🧙 Récupérer l'ancienne version (${old.length})</button>` : ''}</div>
       <h4>Copies de sécurité automatiques</h4><ul class="hist">${copies}</ul><p class="sub">Une copie est faite chaque jour (les 7 dernières sont gardées), et avant toute suppression ou restauration. <button class="mini" data-act="pcopiesdel">Supprimer toutes les copies</button></p></section>
@@ -92,6 +96,11 @@ CM.parent = (() => {
   };
   CM.acts.parent = enter; CM.acts.pclose = () => { openedAt = 0; CM.go('home'); };
   CM.acts.pset = t => { const db = CM.store.db; db[t.dataset.k] = t.checked; CM.store.persist(); if (t.dataset.k === 'music') CM.audio.music(db.music && db.sound); if (t.dataset.k === 'sound' && !t.checked) CM.audio.music(false); if (t.dataset.k === 'voice' && !t.checked) CM.speechStop(); };
+  CM.acts.vtest = () => speak('Bonjour ! Je suis Orion la chouette magique. Combien font sept plus cinq ?', true);
+  document.addEventListener('change', e => { const t = e.target, db = CM.store.db; if (!db || !t.id) return;
+    if (t.id === 'vname'){ db.voiceName = t.value; CM.store.persist(); CM.acts.vtest(); }
+    if (t.id === 'vrate'){ db.vrate = +t.value; const s = $('#vrv'); if (s) s.textContent = (+t.value).toFixed(2); CM.store.persist(); CM.acts.vtest(); }
+    if (t.id === 'vpitch'){ db.vpitch = +t.value; const s = $('#vpv'); if (s) s.textContent = (+t.value).toFixed(2); CM.store.persist(); CM.acts.vtest(); } });
   CM.acts.ppin = async () => { if (await setupPin()) CM.toast('Code changé ✔'); };
 
   /* ---------- profils ---------- */

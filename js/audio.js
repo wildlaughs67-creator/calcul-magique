@@ -57,13 +57,21 @@ function speakText(text){
     .replace(/</g, ' plus petit que ').replace(/>/g, ' plus grand que ')
     .replace(/\s+/g, ' ').trim();
 }
-function speak(text){
-  const d = CM.store.db; if (!d || !d.sound || !d.voice) return;
+/* voix du téléphone : on classe les voix françaises, les plus naturelles d'abord */
+CM.voices = () => {
+  try {
+    const sc = v => (/neural|natural|enhanced|premium|haute|high/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/fr[-_]FR/i.test(v.lang) ? 1 : 0) + (v.localService ? 0 : .5);
+    return (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^fr/i.test(v.lang)).sort((x, y) => sc(y) - sc(x));
+  } catch (e) { return []; }
+};
+try { if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+function speak(text, force){
+  const d = CM.store.db; if (!d || (!force && (!d.sound || !d.voice))) return;
   try {
     const s = window.speechSynthesis; if (!s) return; s.cancel();
     const t = speakText(text);
-    const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9; u.pitch = 1.15;
-    const v = s.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; s.speak(u);
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = d.vrate || .9; u.pitch = d.vpitch || 1.1;
+    const all = CM.voices(), v = (d.voiceName && all.find(x => x.name === d.voiceName)) || all[0]; if (v){ u.voice = v; u.lang = v.lang; } s.speak(u);
   } catch (e) {}
 }
 CM.speechStop = () => { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} };
